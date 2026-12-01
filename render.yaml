@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: stonkr
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # RPC_URL holds a private key, so it is set by hand in the Render dashboard
+      - key: RPC_URL
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stonkr-db
+          property: connectionString
+databases:
+  - name: stonkr-db
+    region: frankfurt
+    plan: basic-256mb
+    postgresMajorVersion: "17"
