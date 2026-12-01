@@ -68,7 +68,7 @@ function deck(){
   else if(filter==='running')d=d.filter(c=>chg(c)>25).sort((a,b)=>chg(b)-chg(a));
   else if(filter==='dips')d=d.filter(c=>chg(c)<-15).sort((a,b)=>chg(a)-chg(b));
   else if(filter==='grad')d=d.filter(c=>c.grad);
-  else d.sort((a,b)=>(b.mine-a.mine)||((b.holders/(b.dev+b.top10))-(a.holders/(a.dev+a.top10))));
+  else d.sort((a,b)=>((b.main?1:0)-(a.main?1:0))||(b.mine-a.mine)||((b.holders/(b.dev+b.top10))-(a.holders/(a.dev+a.top10))));
   if(pinned&&!seen.has(pinned)){const c=byId(pinned);if(c)d=[c,...d.filter(x=>x!==c)]}
   return d;
 }
@@ -80,7 +80,7 @@ function ticket(c,k){
   <div class="cov"><div class="nmrow"><span class="pf"${c.img?'':` style="background:hsl(${c.hue} 55% 34%)"`}>${c.img?`<img src="${esc(c.img)}" alt="" draggable="false">`:esc((c.tick||c.name||'').slice(0,2))}</span><div class="nm"><div class="n1"><h2>${esc(c.name)}</h2><b class="tkr">$${esc(c.tick||'')}</b><span>${age(c.age)}</span></div>
   ${c.mint?`<button class="ca" type="button" data-ca="${esc(c.mint)}" aria-label="Copy contract address"><span>${esc(c.mint.slice(0,6))}…${esc(c.mint.slice(-6))}</span><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.7A2.2 2.2 0 0 0 10.8 3.5H5.7A2.2 2.2 0 0 0 3.5 5.7v5.1A2.2 2.2 0 0 0 5.7 13H7"/></svg></button>`:c.mine?`<span class="ca off">Address is set at launch</span>`:''}</div></div>
   <div class="pxrow"><b data-mc="${c.id}">${fmt$(c.mc)}</b><span class="num ${cls(g)}" data-ch="${c.id}">${pct(g)}</span></div>
-  <div class="tags2"><span class="lv">${c.mine?'Your launch':c.grad?'Raydium pool':'Curve '+cu.toFixed(0)+'%'}</span>${c.q?`<span class="pr">vs ${esc(c.q)}</span>`:''}${c.feeBps?`<span class="rw">${c.feeBps/100}% rewards</span>`:''}<span>Dev ${c.dev}%</span><span>Top 10 ${c.top10}%</span>${c.live?`<span>Vol ${fmt$(c.volUsd||0)}</span>`:`<span>${c.holders} holder${c.holders===1?'':'s'}</span>`}</div></div>
+  <div class="tags2"><span class="lv">${c.main?'Our coin':c.mine?'Your launch':c.grad?'Raydium pool':'Curve '+cu.toFixed(0)+'%'}</span>${c.q?`<span class="pr">vs ${esc(c.q)}</span>`:''}${c.feeBps?`<span class="rw">${c.feeBps/100}% rewards</span>`:''}<span>Dev ${c.dev}%</span><span>Top 10 ${c.top10}%</span>${c.live?`<span>Vol ${fmt$(c.volUsd||0)}</span>`:`<span>${c.holders} holder${c.holders===1?'':'s'}</span>`}</div></div>
   <i class="glare"></i><span class="stamp b">BUY</span><span class="stamp p">PASS</span><span class="stamp s">SAVED</span></article>`;
 }
 function chartSVG(c,W,H){
@@ -562,13 +562,13 @@ function mapCoin(a){
   const trades=[...(a.trades||[])].sort((x,y)=>x.t-y.t).slice(-60).map(t=>({i:Math.max(0,Math.min(59,kI(t.t))),side:t.side,sol:+(+t.sol).toFixed(3),tr:t.owner,sig:t.sig,ts:t.t}));
   return {id:a.mint,mint:a.mint,poolId:a.poolId,name:a.name||a.symbol,tick:a.symbol,mc,hist,holders:0,dev:a.devPct??0,top10:a.top10Pct??0,
     age:Math.max(0,(Date.now()-(a.createdAt||Date.now()))/60000),vol:.02,hue:hashN(a.mint)%360,img:a.image||null,
-    mine:!!chain.address()&&a.creator===chain.address(),desc:a.description||'',grad:!!a.graduated,curve:a.curve,raised:a.raisedSol,q:a.q,qUsd:a.qUsd,kind:a.kind,feeBps:a.feeBps,tp:a.tp,here:a.here,
+    mine:!!chain.address()&&a.creator===chain.address(),desc:a.description||'',grad:!!a.graduated,curve:a.curve,raised:a.raisedSol,q:a.q,qUsd:a.qUsd,kind:a.kind,feeBps:a.feeBps,tp:a.tp,here:a.here,main:!!a.main,
     volUsd:a.volumeUsd,likes:a.likes||0,passes:a.passes||0,saves:a.saves||0,trades,sigs:trades.map(t=>t.sig),live:true,creator:a.creator,hl:(a.holders||[]).map(h=>({p:h.pct,tr:h.owner,dev:h.dev?1:0}))};
 }
 // The hero shows a real card: the busiest coin in the deck that is still on its curve, as it looks right now.
 let heroId=null;
 function renderHeroCard(){const el=$('#hcard');if(!el)return;const pool=coins.filter(c=>c.live&&c.img);if(!pool.length)return;
-  const pick=byId(heroId)||[...pool].sort((a,b)=>((b.grad?0:1)-(a.grad?0:1))||((b.volUsd||0)-(a.volUsd||0)))[0];heroId=pick.id;
+  const pick=pool.find(c=>c.main)||coins.find(c=>c.main)||byId(heroId)||[...pool].sort((a,b)=>((b.grad?0:1)-(a.grad?0:1))||((b.volUsd||0)-(a.volUsd||0)))[0];heroId=pick.id;
   el.innerHTML=ticket(pick,'');const t=el.querySelector('.tk');if(t)drawPage(t,pick,0)}
 document.addEventListener('click',e=>{if(e.target.closest('.hlive')){pinned=heroId;renderStack();toDeck()}});
 async function loadLive(){

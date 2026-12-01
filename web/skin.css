@@ -579,3 +579,10 @@ input,textarea{color:var(--ink)}
 .hb.p{color:var(--dn)}.hb.b{background:var(--up);color:#04140c;box-shadow:none}
 @media(max-width:900px){.hlive{rotate:0deg;margin-top:44px}.hcardbox{height:460px}}
 .xl:hover{background:var(--soft);color:var(--ink)}.ftx{color:inherit;text-decoration:none;font:inherit;padding:0 10px}
+
+.hero .hca{background:var(--soft);border:1px solid var(--line);color:var(--ink);margin-top:22px}
+.hero .hca:hover{background:rgba(150,215,225,.12);border-color:#58d9e6}
+.hero .hca:focus-visible{outline:2px solid #58d9e6;outline-offset:2px}
+.hero .hca b{background:#58d9e6;color:#04090b}
+.hero .hca.ok{background:#58d9e6;color:#04090b;border-color:#58d9e6}.hero .hca.ok b{background:#04090b;color:#58d9e6}
+.hero .hnote{margin-top:14px}

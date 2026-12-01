@@ -10,6 +10,8 @@ export const PLATFORM_IDS = new Set(Object.values(PLATFORMS))
 // Launches from this site are StonkFun reward coins: a 1% transfer fee that StonkFun pays out to holders.
 // The fee cap matches StonkFun's own reward launches (no cap below the full supply).
 export const LAUNCH = { platformId: PLATFORMS.reward, feeBps: 100, maxFee: '1000000000000000' }
+// The site's own coin ($PAIRED, launched on StonkFun). It is always listed and leads the deck.
+export const MAIN_MINT = process.env.MAIN_MINT || '2XLVNALW5XcGpQGxMxphCm1tdKbL6oNnkhj2cGXNMYkG'
 export const SOL = 'So11111111111111111111111111111111111111112'
 const MINT_HOST = 'https://launch-mint-v1.raydium.io'
 const API_V3 = 'https://api-v3.raydium.io'

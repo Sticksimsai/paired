@@ -6,7 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { selftest, swapApi } from './selftest.js'
 import fs from 'node:fs'
-import { stonk, PLATFORMS, PLATFORM_IDS, fetchCoins, fetchByMints, refreshQuotes, quoteUsd, worthShowing, launchPresets, sampleActivity, LAUNCH } from './stonk.js'
+import { stonk, PLATFORMS, PLATFORM_IDS, fetchCoins, fetchByMints, refreshQuotes, quoteUsd, worthShowing, launchPresets, sampleActivity, LAUNCH, MAIN_MINT } from './stonk.js'
 import { xLink } from '../shared/links.js'
 import { initDb, saveMeta, getMeta, saveCoin, listCoins, bumpSwipe, listSwipes } from './db.js'
 import { RPC_URL, getSolUsd, readPools, apiTrades, apiKline, rpcTrades, topHolders } from './chain.js'
@@ -35,7 +35,7 @@ const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/
 async function refreshList() {
   const [fresh, local] = await Promise.all([fetchCoins(), listCoins()])
   // coins launched from this site stay listed even when they drop off StonkFun's hot and new pages
-  const mine = new Set(local.map(l => l.mint))
+  const mine = new Set([MAIN_MINT, ...local.map(l => l.mint)])
   const missing = [...mine].filter(m => !fresh.has(m))
   for (const c of await fetchByMints(missing)) fresh.set(c.mint, c)
   await refreshQuotes([...fresh.values()].map(c => c.quote.mint))
@@ -44,7 +44,7 @@ async function refreshList() {
     if (!mine.has(c.mint) && !worthShowing(c)) continue
     const old = state.coins.get(c.mint) || {}
     const mcUsd = c.apiMc, priceUsd = c.supply ? mcUsd / c.supply : 0
-    state.coins.set(c.mint, { ...old, ...c, mcUsd, priceUsd, priceSol: priceUsd / state.solUsd, here: mine.has(c.mint), seen: Date.now() })
+    state.coins.set(c.mint, { ...old, ...c, mcUsd, priceUsd, priceSol: priceUsd / state.solUsd, here: mine.has(c.mint), main: c.mint === MAIN_MINT, seen: Date.now() })
   }
   // forget coins that have been off every page for an hour
   for (const [k, c] of state.coins) if (Date.now() - (c.seen || 0) > 3600_000) state.coins.delete(k)
@@ -82,7 +82,8 @@ async function loop() {
   try {
     await refreshList()
     // activity for the 24 biggest coins, oldest refresh first, a few per pass
-    const top = [...state.coins.values()].sort((a, b) => (b.volumeUsd || 0) - (a.volumeUsd || 0) || (b.mcUsd || 0) - (a.mcUsd || 0)).slice(0, 24)
+    const top = [...state.coins.values()].sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0) || 0).sort((a, b) => (b.volumeUsd || 0) - (a.volumeUsd || 0) || (b.mcUsd || 0) - (a.mcUsd || 0)).slice(0, 24)
+    const mainCoin = state.coins.get(MAIN_MINT); if (mainCoin && !top.includes(mainCoin)) top.push(mainCoin)
     const due = top.sort((a, b) => (a.activityAt || 0) - (b.activityAt || 0)).slice(0, 4)
     for (const c of due) await refreshActivity(c).catch(e => console.warn('activity', c.mint, e.message))
     if (process.env.RPC_URL) {
@@ -99,13 +100,13 @@ const pub = c => ({
   priceSol: c.priceSol, mcUsd: c.mcUsd || 0, curve: c.curve || 0, raisedSol: c.raisedQ, targetSol: c.targetQ,
   graduated: !!c.graduated, supply: c.supply, trades: c.trades || [], kline: c.kline || [],
   holders: c.holders || [], devPct: c.devPct ?? null, top10Pct: c.top10Pct ?? null, volumeUsd: c.volumeUsd || 0,
-  q: c.quote.symbol, qMint: c.quote.mint, qLogo: c.quote.logo, qUsd: quoteUsd(c.quote.mint) || 0, kind: c.kind, feeBps: c.feeBps, tp: c.tokenProgram, here: !!c.here,
+  q: c.quote.symbol, qMint: c.quote.mint, qLogo: c.quote.logo, qUsd: quoteUsd(c.quote.mint) || 0, kind: c.kind, feeBps: c.feeBps, tp: c.tokenProgram, here: !!c.here, main: !!c.main,
   likes: state.swipes[c.mint]?.likes || 0, passes: state.swipes[c.mint]?.passes || 0, saves: state.swipes[c.mint]?.saves || 0,
 })
 
 // ---------- API
 app.get('/api/config', async (req, res) => {
-  res.json({ platforms: PLATFORMS, network: 'mainnet', solUsd: state.solUsd, base: BASE })
+  res.json({ platforms: PLATFORMS, mainMint: MAIN_MINT, network: 'mainnet', solUsd: state.solUsd, base: BASE })
 })
 
 // Raydium trade API passthrough, used for coins that have graduated to a pool
