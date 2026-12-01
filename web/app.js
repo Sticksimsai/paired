@@ -1,5 +1,4 @@
-import '@fontsource-variable/fraunces/full.css'
-import '@fontsource-variable/fraunces/full-italic.css'
+import '@fontsource-variable/outfit'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import * as chain from './chain.js'
@@ -74,7 +73,7 @@ function deck(){
   return d;
 }
 let cpage=0,lastTop=null,hovT=null;const sameT=(a,b)=>a===b||!!(a&&b&&a.sig&&a.sig===b.sig);const passes=[];
-const UP='#2fd68a',DN='#ff6369';
+const UP='#3ddc97',DN='#ff6369';
 function ticket(c,k){
   const cu=curveOf(c),g=chg(c);
   return `<article class="tk ${k}" data-id="${c.id}"><div class="bars"><i></i><i></i><i></i></div><div class="pg"></div><div class="feed"></div>
@@ -165,7 +164,7 @@ function renderTop(){
 const byId=id=>coins.find(c=>c.id===id);
 const cur=p=>{const c=byId(p.cid);return c?c.mc/p.entry:1};
 function toast(t,o={}){const box=$('#toasts'),d=document.createElement('div');d.className='toast '+(o.type||'');d.innerHTML=`<i></i><span>${esc(t)}</span>${o.href?`<a href="${esc(o.href)}" target="_blank" rel="noopener">View</a>`:''}`;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),260)},o.ms||(o.href?7000:2800))}
-function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<18;i++){const d=document.createElement('i');d.className='pt';d.style.cssText=`left:${cx}px;top:${cy}px;background:${['#12b874','#ffdf2b','#2fd68a','#0b0b0c'][i%4]}`;document.body.appendChild(d);const a=Math.random()*6.283,v=70+Math.random()*110;d.animate([{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:`translate(${(Math.cos(a)*v).toFixed(0)}px,${(Math.sin(a)*v-50).toFixed(0)}px) scale(.2)`,opacity:0}],{duration:650+Math.random()*450,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>d.remove()}}
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<18;i++){const d=document.createElement('i');d.className='pt';d.style.cssText=`left:${cx}px;top:${cy}px;background:${['#2bc586','#ffdf2b','#3ddc97','#0b0b0c'][i%4]}`;document.body.appendChild(d);const a=Math.random()*6.283,v=70+Math.random()*110;d.animate([{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:`translate(${(Math.cos(a)*v).toFixed(0)}px,${(Math.sin(a)*v-50).toFixed(0)}px) scale(.2)`,opacity:0}],{duration:650+Math.random()*450,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>d.remove()}}
 function matchFx(t){if(RM)return;burst($('#bBuy'));const m=$('#match');m.innerHTML=`<b>${esc(t)}</b>`;m.classList.remove('on');void m.offsetWidth;m.classList.add('on');clearTimeout(matchFx.t);matchFx.t=setTimeout(()=>m.classList.remove('on'),1350)}
 function copyText(t,l='Copied'){try{navigator.clipboard.writeText(t).then(()=>toast(l,{type:'ok'}),()=>toast('Could not copy'))}catch(e){toast('Could not copy')}}
 const short=a=>a.slice(0,4)+'…'+a.slice(-4);
@@ -362,7 +361,7 @@ function bubStep(){
 function bubDraw(){
   const arr=[...nodes.values()].sort((a,b)=>(a.id===bHov)-(b.id===bHov));
   bs.innerHTML='<defs><radialGradient id="bgl" cx=".3" cy=".22" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="bsh" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>'+arr.map(n=>{const c=byId(n.id);if(!c)return '';
-    const g=chg(c),col=g>=0?'#2fd68a':'#ff6369',on=n.id===bHov,r=n.r*(on?1.07:1),op=Math.min(.62,.2+Math.abs(g)/110),cu=curveOf(c)/100,rr=Math.max(2,r-5),ci=6.2832*rr,fs=Math.max(10,Math.min(24,r*.3)),two=r>32;
+    const g=chg(c),col=g>=0?'#3ddc97':'#ff6369',on=n.id===bHov,r=n.r*(on?1.07:1),op=Math.min(.62,.2+Math.abs(g)/110),cu=curveOf(c)/100,rr=Math.max(2,r-5),ci=6.2832*rr,fs=Math.max(10,Math.min(24,r*.3)),two=r>32;
     const lab=r>18?`<text y="${(two?-fs*.12:fs*.36).toFixed(1)}" style="font:800 ${fs.toFixed(0)}px Archivo,sans-serif">${esc(c.tick)}</text>${two?`<text class="m" y="${(fs*.95).toFixed(1)}" style="font-size:${Math.max(11,fs*.7).toFixed(0)}px;fill:${col}">${pct(g)}</text>`:''}${r>64?`<text class="m" y="${(fs*1.95).toFixed(1)}" style="font-size:12px">${fmt$(c.mc)}</text>`:''}`:'';
     return `<g transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})">${on?`<circle r="${(r+9).toFixed(1)}" fill="${col}" opacity=".16"/>`:''}<circle r="${r.toFixed(1)}" fill="#16161b"/><circle r="${r.toFixed(1)}" fill="${col}" fill-opacity="${op.toFixed(2)}"/><circle r="${r.toFixed(1)}" fill="url(#bsh)"/><circle r="${r.toFixed(1)}" fill="url(#bgl)"/>
     <circle r="${rr.toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"/><circle r="${rr.toFixed(1)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(ci*cu).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90)"/>
@@ -453,7 +452,7 @@ const s1=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><g transfor
   <g class="hw1u"><rect x="160" y="70" width="62" height="20" rx="10" fill="var(--ink)"/><g transform="translate(170 80)">${A0(7,-1,'var(--ink)')}</g><text x="182" y="85" font-size="13" fill="${UP}" font-family="Geist Mono,monospace">+0.25</text></g>
   <g class="hw1x"><circle cx="98" cy="132" r="12" fill="var(--bg)" stroke="var(--line)"/><path d="M94 128l8 8m0-8-8 8" stroke="#ff4f5e" stroke-width="2.4" stroke-linecap="round"/></g>
   <circle cx="120" cy="132" r="8" fill="var(--bg)" stroke="var(--line)"/><path d="M120 127.5l1.4 2.9 3.1.5-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.5z" fill="#3a8dff"/>
-  <g class="hw1h"><circle cx="142" cy="132" r="12" fill="var(--bg)" stroke="var(--line)"/><path d="M143.5 125l-6 8h4l-1 6 6.5-8h-4z" fill="#12b874"/></g></svg>`;
+  <g class="hw1h"><circle cx="142" cy="132" r="12" fill="var(--bg)" stroke="var(--line)"/><path d="M143.5 125l-6 8h4l-1 6 6.5-8h-4z" fill="#2bc586"/></g></svg>`;
 const P2=Array.from({length:30},(_,i)=>{const x=i/29;return [18+x*172,92-x**1.5*64+Math.sin(i*1.3)*5*(1-x)]});P2[29]=[190,28];
 const pp=P2.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
 const s2=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><defs><linearGradient id="hw2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${UP}" stop-opacity=".45"/><stop offset="1" stop-color="${UP}" stop-opacity="0"/></linearGradient><clipPath id="hw2c"><rect x="0" y="0" height="150" width="${RM?240:0}">${an('width','0;196;196;0','0;.62;.96;1')}</rect></clipPath></defs>
@@ -519,7 +518,7 @@ function tick(){
     if(rnd()<.02)c.holders+=Math.round(rnd()*6)}
   for(const p of [...pos]){if(p.hold)continue;const r=cur(p);if(p.tp&&r>=1+p.tp/100)close(p,'Take-profit');else if(p.sl&&r<=1-p.sl/100)close(p,'Stop-loss')}
   if(!LIVE&&rnd()<.04)mkCoin({age:0,mc:4000+rnd()*1500,holders:Math.round(5+rnd()*30)});
-  if(!drag&&view==='trade'){for(const c of deck().slice(0,2)){const m=document.querySelector(`[data-mc="${c.id}"]`);if(!m)continue;{const nt=fmt$(c.mc);if(m.textContent!==nt&&!RM&&c._pm)m.animate([{color:c.mc>c._pm?'#2fd68a':'#ff6369'},{color:'#fff'}],{duration:800});m.textContent=nt;c._pm=c.mc}const h=document.querySelector(`[data-ch="${c.id}"]`);h.textContent=pct(chg(c));h.className='num '+cls(chg(c))}
+  if(!drag&&view==='trade'){for(const c of deck().slice(0,2)){const m=document.querySelector(`[data-mc="${c.id}"]`);if(!m)continue;{const nt=fmt$(c.mc);if(m.textContent!==nt&&!RM&&c._pm)m.animate([{color:c.mc>c._pm?'#3ddc97':'#ff6369'},{color:'#fff'}],{duration:800});m.textContent=nt;c._pm=c.mc}const h=document.querySelector(`[data-ch="${c.id}"]`);h.textContent=pct(chg(c));h.className='num '+cls(chg(c))}
     const te=$('#stack .tk.top');if(te&&cpage===0){drawPage(te,byId(te.dataset.id),0);if(hovT)placeTip(te)}}
   if(view==='trade'&&!drag)renderQueue();bubTargets();if(RM&&bVis)bubKick();if(Date.now()%3000<1000)tapeR();renderAll();
 }

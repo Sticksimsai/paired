@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/pfp.png">
 <meta property="og:site_name" content="Stonkr">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#fbeee1">
+<meta name="theme-color" content="#061013">
 <style>
 /* VOICE plain trading terminal; quiet, exact, nothing decorative
    IDEA a broker's order ticket: one instrument at a time, numbers first
@@ -17,8 +17,8 @@
    COLOUR white / near-black, grey hairlines, green and red only for price direction
    TYPE Geist throughout, Geist Mono for figures
    LAYOUT desktop: sidebar, queue | ticket | positions. Phone: header, ticket, tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#fbeee1,#0d1210);--ink:light-dark(#1b1814,#f4eadd);--mute:light-dark(#8b7968,#8f9a92);--line:light-dark(#ead6c2,#202b26);--soft:light-dark(#f4e2d0,#141b18);--up:light-dark(#0a7a4b,#2fd68a);--dn:light-dark(#c2331f,#ff6a55)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#061013;--ink:#e9f4f5;--mute:#7d979c;--line:rgba(150,215,225,.13);--soft:rgba(150,215,225,.06);--up:#3ddc97;--dn:#ff6b6b}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Geist Variable","Geist Variable",Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -48,7 +48,7 @@ main{grid-area:main;overflow-y:auto}
 .tape-in b{color:var(--ink);font-weight:500;margin-right:8px}
 @keyframes tape{to{transform:translateX(-50%)}}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:48px;align-items:center;padding:56px 40px 72px;max-width:1280px;margin:0 auto}
-.hero h1{font:800 clamp(46px,6.4vw,100px)/.9 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.045em;margin:0 0 26px}
+.hero h1{font:800 clamp(46px,6.4vw,100px)/.9 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 26px}
 .hero h1 .w{display:inline-block;animation:wIn 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*110ms)}
 @keyframes wIn{from{opacity:0;transform:translateY(.3em);font-variation-settings:"wdth" 62;font-weight:200}to{opacity:1;transform:none;font-variation-settings:"wdth" 100;font-weight:800}}
 .rot{display:grid;height:.98em;overflow:hidden}
@@ -63,13 +63,13 @@ main{grid-area:main;overflow-y:auto}
 .cta.f{background:var(--ink);color:var(--bg)}.cta.o{border:1px solid var(--line)}
 .cta.f span{transition:transform .2s}.cta.f:hover span{transform:translateX(3px)}
 .meta{display:grid;grid-template-columns:repeat(3,max-content);gap:36px;margin-top:44px;animation:fade .8s .8s both}
-.meta b{display:block;font:800 30px/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.03em}
+.meta b{display:block;font:800 30px/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.03em}
 .meta small{color:var(--mute);font-size:13px}
 .player{display:grid;justify-items:center;gap:16px}
-.phone{position:relative;width:min(300px,80vw);aspect-ratio:9/18.4;border-radius:46px;background:#161310;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.5),inset 0 0 0 1.5px #2a251f}
+.phone{position:relative;width:min(300px,80vw);aspect-ratio:9/18.4;border-radius:46px;background:#04090b;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.5),inset 0 0 0 1.5px #16282d}
 .screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--bg)}
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font:600 13px "Geist Variable",Geist,sans-serif}
-.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:86px;height:24px;border-radius:14px;background:#161310}
+.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:86px;height:24px;border-radius:14px;background:#04090b}
 .sc{position:absolute;inset:48px 14px 18px;opacity:0;display:flex;flex-direction:column;gap:10px}
 .vtabs{display:flex;gap:14px;font-size:13px;color:var(--mute)}.vtabs b{color:var(--ink);font-weight:600}
 .vst{position:relative;flex:1;min-height:0}
@@ -85,7 +85,7 @@ main{grid-area:main;overflow-y:auto}
 .vt{position:absolute;left:14px;right:14px;bottom:72px;background:var(--ink);color:var(--bg);font-size:12px;padding:9px 12px;border-radius:10px;opacity:0;z-index:6}
 .vlabel{font-size:12px;color:var(--mute)}
 .vh{display:flex;align-items:center;gap:10px}.vh .ico{width:32px;height:32px;font-size:12px}.vh b{font-weight:600}
-.vbig{font:800 46px/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.vbig{font:800 46px/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .vsvg{width:100%;flex:1;min-height:0;display:block}
 .hero .vstat{font-size:13px;margin:0;animation:none;max-width:none}
 .vsvg text{font:500 12px "Geist Mono Variable","Geist Mono",monospace}
@@ -98,7 +98,7 @@ main{grid-area:main;overflow-y:auto}
 .lw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;max-width:1160px;margin:0 auto;padding:44px 40px 64px}
 .lh{font-size:clamp(40px,5.4vw,76px)!important;line-height:.92!important;letter-spacing:-.045em!important;animation:wIn 1s cubic-bezier(.2,.8,.2,1) both}
 .fs{border:0;border-top:1px solid var(--line);margin:0;padding:24px 0 6px;display:grid;gap:14px}
-.fs h4{margin:0 0 2px;display:flex;align-items:baseline;gap:12px;font:700 22px/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.02em}
+.fs h4{margin:0 0 2px;display:flex;align-items:baseline;gap:12px;font:700 22px/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.02em}
 .fs h4 span{font:500 13px "Geist Mono Variable","Geist Mono",monospace;color:var(--mute)}
 .fs h4 em{font:400 13px "Geist Variable",Geist,sans-serif;color:var(--mute);font-style:normal}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -116,7 +116,7 @@ main{grid-area:main;overflow-y:auto}
 .ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ov.on{display:grid}
 .ovb{width:min(380px,90vw);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px}
-.ovh{margin:0 0 18px;font:800 32px/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.03em}
+.ovh{margin:0 0 18px;font:800 32px/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.03em}
 #ovl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 #ovl li{display:flex;align-items:center;gap:12px;color:var(--mute);transition:color .2s}
 #ovl li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
@@ -168,7 +168,7 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:2px solid
 .doc h1{font-size:clamp(40px,5vw,64px)}
 .doc .lead{font-size:18px;color:var(--mute);margin:0 0 8px}
 .doc section{padding:28px 0;border-top:1px solid var(--line);margin-top:28px;scroll-margin-top:16px}
-.doc h2{font:700 26px/1.1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}
+.doc h2{font:700 26px/1.1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}
 .doc p,.doc li{font-size:16px;line-height:1.6}
 .doc p{margin:0 0 12px}.doc ol,.doc ul{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -182,14 +182,14 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:2px solid
 .pcard{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .pav{width:72px;height:72px;border-radius:50%;flex:none}
 .pid{flex:1;min-width:180px}
-.pid b{display:block;font:800 clamp(26px,3.4vw,38px)/1.05 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.03em}
+.pid b{display:block;font:800 clamp(26px,3.4vw,38px)/1.05 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.03em}
 .pid small{color:var(--mute);font-size:14px}
 .pacts{display:flex;gap:8px;flex-wrap:wrap}
 .pacts .sm,.pacts a.sm{height:36px;padding:0 14px;border-radius:99px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);margin:0}
 .kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .kp div{background:var(--soft);border-radius:14px;padding:12px 14px}
 .kp small{display:block;color:var(--mute);font-size:13px}
-.kp b{font:800 26px/1.15 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.kp b{font:800 26px/1.15 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .pfig{height:160px;margin-bottom:22px}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .presets button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;transition:border-color .15s,background .15s}
@@ -204,7 +204,7 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:2px solid
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:12px}.toc{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}.toc b{display:none}.toc button{flex:none;border:1px solid var(--line);border-radius:99px}.prof{padding:20px 16px 48px}.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.kp b{font-size:21px}.presets{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:minmax(0,1fr)}.hbal{height:32px;line-height:32px;padding:0 10px}}
 .band{padding:64px 40px;max-width:1240px;margin:0 auto}
 .shd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.shd h3{font:800 clamp(32px,4.4vw,60px)/.95 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;font-variation-settings:"wdth" 88}
+.shd h3{font:800 clamp(32px,4.4vw,60px)/.95 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 10px;font-variation-settings:"wdth" 88}
 .shd p{margin:0;color:var(--mute)}
 .bub{position:relative;height:480px;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:pan-y}
 .bub svg{position:absolute;inset:0;width:100%;height:100%}
@@ -214,7 +214,7 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:2px solid
 .step{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .step svg{width:100%;height:auto;aspect-ratio:240/150;background:var(--soft);border-radius:12px;overflow:visible}
 .step small{color:var(--mute);font:500 13px "Geist Mono Variable","Geist Mono",monospace}
-.step h4{margin:0;font:700 20px/1.1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.02em}
+.step h4{margin:0;font:700 20px/1.1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.02em}
 .step p{margin:0;color:var(--mute);font-size:15px}
 .hw1f,.hw1b,.hw1p,.hw1h,.hw1x,.hw1u,.hw3s{transform-box:fill-box;transform-origin:center}
 .hw1f{transform-origin:50% 100%;animation:hw1f 6s ease-in-out infinite}.hw1b{animation:hw1b 6s infinite}.hw1p{animation:hw1p 6s infinite}.hw1h{animation:hw1h 6s infinite}.hw1x{animation:hw1x 6s infinite}.hw1u{animation:hw1u 6s infinite}
@@ -231,14 +231,14 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{outline:2px solid
 .end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:8px;color:var(--mute);font-size:13px}
 .col{padding:20px}
 .col+.col{border-left:1px solid var(--line)}
-h1{font:800 clamp(30px,3.6vw,44px)/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0 0 8px}
+h1{font:800 clamp(30px,3.6vw,44px)/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 8px}
 h2{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
 .tabs button{flex:none;height:32px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;font-size:14px}
 .tabs button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
 .center{max-width:520px;margin:0 auto}
 .stack{position:relative;height:540px;touch-action:none;user-select:none}
-.tk{position:absolute;inset:0;background:#1d1a16;color:#fff;border-radius:22px;overflow:hidden;transition:transform .25s ease,opacity .25s;box-shadow:0 22px 44px -26px rgba(0,0,0,.65)}
+.tk{position:absolute;inset:0;background:#0b1a1e;color:#fff;border-radius:22px;overflow:hidden;transition:transform .25s ease,opacity .25s;box-shadow:0 22px 44px -26px rgba(0,0,0,.65)}
 .tk.n1{transform:translateY(10px) scale(.96);opacity:.6;z-index:1}.tk.top{z-index:2;cursor:grab}
 .tk.n1 .feed,.tk.n1 .stamp{display:none}
 .bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:4}
@@ -246,25 +246,25 @@ h2{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .pg{position:absolute;inset:0}
 .pg>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pg text{font:500 13px "Geist Mono Variable","Geist Mono",monospace}
-.cov{position:absolute;left:0;right:0;bottom:0;padding:64px 18px 18px;background:linear-gradient(rgba(15,15,18,0),#1d1a16 46%);display:grid;gap:8px;z-index:3;pointer-events:none}
+.cov{position:absolute;left:0;right:0;bottom:0;padding:64px 18px 18px;background:linear-gradient(rgba(15,15,18,0),#0b1a1e 46%);display:grid;gap:8px;z-index:3;pointer-events:none}
 .nmrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.nmrow h2{margin:0;font:800 34px/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.03em;color:#fff}
+.nmrow h2{margin:0;font:800 34px/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.03em;color:#fff}
 .nmrow span{color:rgba(255,255,255,.62);font-size:20px;font-weight:500}
 .pxrow{display:flex;align-items:baseline;gap:10px}
 .pxrow b{font:500 22px "Geist Mono Variable","Geist Mono",monospace;letter-spacing:-.02em}
-.pxrow .up{color:#2fd68a}.pxrow .dn{color:#ff6a55}
+.pxrow .up{color:#3ddc97}.pxrow .dn{color:#ff6b6b}
 .tags2{display:flex;gap:6px;flex-wrap:wrap}
 .tags2 span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
-.tags2 .lv{background:#2fd68a;color:#04140c;font-weight:600}
-.stamp{position:absolute;top:46px;z-index:5;padding:0 12px;border:4px solid;border-radius:10px;font:800 42px/1.15 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:.04em;opacity:0;pointer-events:none}
-.stamp.b{left:22px;color:#2fd68a;transform:rotate(-14deg)}
+.tags2 .lv{background:#3ddc97;color:#04140c;font-weight:600}
+.stamp{position:absolute;top:46px;z-index:5;padding:0 12px;border:4px solid;border-radius:10px;font:800 42px/1.15 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:.04em;opacity:0;pointer-events:none}
+.stamp.b{left:22px;color:#3ddc97;transform:rotate(-14deg)}
 .stamp.p{right:22px;color:#ff5e6a;transform:rotate(14deg)}
 .stamp.s{left:50%;top:auto;bottom:190px;color:#5aa9ff;transform:translateX(-50%) rotate(-6deg)}
 .feed{position:absolute;left:14px;bottom:176px;width:75%;height:160px;pointer-events:none;z-index:3}
 .fb{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:7px;padding:3px 11px 3px 3px;border-radius:99px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;white-space:nowrap;animation:fUp 3.8s ease-out forwards}
 .fb img{width:22px;height:22px;border-radius:50%}
 .fb em{font:500 13px "Geist Mono Variable","Geist Mono",monospace;font-style:normal}
-.fb.b em{color:#2fd68a}.fb.s em{color:#ff6a55}
+.fb.b em{color:#3ddc97}.fb.s em{color:#ff6b6b}
 @keyframes fUp{0%{opacity:0;transform:translateY(18px) scale(.9)}12%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
 .about{position:absolute;inset:44px 18px 190px;display:grid;align-content:start;gap:14px}
 .about p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
@@ -272,14 +272,14 @@ h2{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .agrid div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px}
 .agrid small{display:block;color:rgba(255,255,255,.55);font-size:13px}
 .agrid b{font:500 15px "Geist Mono Variable","Geist Mono",monospace;white-space:nowrap}
-.cbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.cbar i{display:block;height:100%;background:#2fd68a;border-radius:3px}
+.cbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.cbar i{display:block;height:100%;background:#3ddc97;border-radius:3px}
 .pgt{position:absolute;top:26px;left:18px;font-size:13px;color:rgba(255,255,255,.6);z-index:2}
 .tact{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px}
 .rb{border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:0 8px 20px -10px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);transition:transform .15s}
 .rb:hover{transform:scale(1.08)}.rb:active{transform:scale(.92)}
 .rb.lg{width:66px;height:66px}.rb.sm2{width:48px;height:48px}
 .rb svg{width:28px;height:28px}.rb.sm2 svg{width:21px;height:21px}
-.rb.pass{color:#e8452f}.rb.buy{color:#12b874}.rb.save{color:#3a8dff}.rb.undo{color:#f5a524}
+.rb.pass{color:#ff5a5a}.rb.buy{color:#2bc586}.rb.save{color:#3a8dff}.rb.undo{color:#f5a524}
 .rb:disabled{opacity:.35;transform:none;cursor:default}
 .thint{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
 .prevbox{position:relative;height:460px}
@@ -351,13 +351,13 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 #toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:30;pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:11px 14px;border-radius:12px;font-size:14px;max-width:min(92vw,400px);box-shadow:0 12px 30px -14px rgba(0,0,0,.5);animation:tIn .25s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
 .toast i{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
-.toast.ok i{background:#2fd68a}.toast.err i{background:#ff6a55}
+.toast.ok i{background:#3ddc97}.toast.err i{background:#ff6b6b}
 .toast a{color:inherit;font-weight:600;margin-left:4px;white-space:nowrap}
 .toast.out{opacity:0;transform:translateY(6px);transition:.25s}
 @keyframes tIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .match{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:25}
 .match.on{display:grid}
-.match b{font:800 clamp(34px,7vw,72px)/1 "Fraunces Variable",Fraunces,Georgia,serif;letter-spacing:-.03em;color:#2fd68a;border:5px solid #2fd68a;border-radius:16px;padding:6px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);transform:rotate(-8deg);animation:mIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+.match b{font:800 clamp(34px,7vw,72px)/1 "Outfit Variable",Outfit,system-ui,sans-serif;letter-spacing:-.03em;color:#3ddc97;border:5px solid #3ddc97;border-radius:16px;padding:6px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);transform:rotate(-8deg);animation:mIn 1.3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes mIn{0%{opacity:0;transform:rotate(-8deg) scale(1.8)}18%{opacity:1;transform:rotate(-8deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scale(.96) translateY(-20px)}}
 .foot{font-size:12px;color:var(--mute);margin-top:10px}
 @media(max-width:1180px){.trade{grid-template-columns:minmax(0,1fr) 300px}.queue{display:none}}
@@ -396,7 +396,6 @@ nav button[aria-current=page]{background:none}
   <div class="hband">
     <div class="hero">
       <div class="hl">
-        <p class="mast"><b>The Pink Sheet</b><span>StonkFun coins · Solana</span></p>
         <h1 aria-label="Swipe right on your next coin."><span class="ln" style="--i:0"><span>Swipe right</span></span><span class="ln l2" style="--i:1"><span>on <b class="tkc" id="hTk" aria-hidden="true"><i class="dot"></i><span class="tkt">$WIF</span><em class="tkp"></em></b></span></span><span class="ln l3" style="--i:2" aria-hidden="true"><span id="hRot">next coin.</span></span></h1>
         <p>StonkFun coins trade against stocks, STONK and SOL. You get them <b>one card at a time</b>: right to buy, left to pass, exits set before you tap.</p>
         <div class="ctas"><button class="cta f" id="ctaStart">Start swiping <span aria-hidden="true">→</span></button><button class="cta o" data-go="launch">Launch a coin</button></div>
@@ -415,7 +414,7 @@ nav button[aria-current=page]{background:none}
         <div class="notch"></div><div class="sbar"><span>9:41</span><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="currentColor"/><rect x="21.5" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg></div>
         <div class="sc" id="scF"><div class="vtabs"><b>Pulse</b><span>New pairs</span><span>Trending</span></div><div class="ffeed"><div id="froll"></div></div><p class="vstat"><b class="num" id="fN">0</b> new coins this minute</p></div>
         <div class="sc" id="scD"><div class="vtabs"><b>For you</b><span>New</span><span>Running</span><span>Dips</span></div><div class="vst" id="vst"></div>
-          <div class="vacts"><span class="vb sm" style="color:#f5a524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg></span><span class="vb" id="vPass" style="color:#e8452f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="vb sm" style="color:#3a8dff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span class="vb" id="vBuy" style="color:#12b874"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6z"/></svg></span></div></div>
+          <div class="vacts"><span class="vb sm" style="color:#f5a524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg></span><span class="vb" id="vPass" style="color:#ff5a5a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="vb sm" style="color:#3a8dff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span class="vb" id="vBuy" style="color:#2bc586"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6z"/></svg></span></div></div>
         <div class="sc" id="scP"><span class="vlabel">Open position</span><div class="vh"><span class="ico" style="background:hsl(28 40% 92%);color:hsl(28 45% 30%)">GR</span><b>Gravel Cat</b></div><div class="vbig" id="pPnl">+0.0%</div>
           <svg class="vsvg" viewBox="0 0 260 210" aria-hidden="true"><line x1="10" x2="250" y1="36" y2="36" stroke="var(--up)" stroke-dasharray="4 4"/><text x="250" y="28" text-anchor="end" fill="var(--up)">TP +60%</text><line x1="10" x2="250" y1="172" y2="172" stroke="var(--dn)" stroke-dasharray="4 4"/><text x="250" y="190" text-anchor="end" fill="var(--dn)">SL −25%</text><line x1="10" x2="250" y1="148" y2="148" stroke="var(--line)"/><text x="250" y="164" text-anchor="end" fill="var(--mute)">Entry</text><polyline id="pLine" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle id="pBurst" r="0" fill="none" stroke="var(--up)" stroke-width="2"/><circle id="pDot" r="5" fill="var(--ink)"/></svg>
           <p class="vstat" id="pStat">Holding</p></div>
@@ -469,7 +468,7 @@ nav button[aria-current=page]{background:none}
     <div class="shd"><div><h3>Same coins,<br>different habits</h3><p>Why one card beats a feed.</p></div></div>
     <div class="vsx">
       <div class="vp noisy"><div class="vph"><b>Pulse feed</b><span>Hundreds of coins a minute</span></div><div class="vfeed" aria-hidden="true"><div class="vroll" id="vroll"></div></div><ul><li>An endless list to keep up with</li><li>Exits decided under pressure</li><li>As many trades as you can click</li></ul></div>
-      <div class="vp calm"><div class="vph"><b>Stonkr</b><span>One coin at a time</span></div><div class="vcalm" aria-hidden="true"><div class="vcard"><div class="vch"><span class="ico" style="background:hsl(28 40% 92%);color:hsl(28 45% 30%)">GR</span><div><b>Gravel Cat</b><small>41m old</small></div><span class="vcount">3 of 30</span></div><svg class="vcl" viewBox="0 0 240 90"><path d="M4 74C40 70 60 76 90 56S150 42 180 30s40-10 56-18" fill="none" stroke="#2fd68a" stroke-width="3" stroke-linecap="round"/></svg><div class="vcx"><span>TP +60%</span><span>SL −25%</span></div></div></div><ul><li>A daily deck that ends</li><li>Exits set before you buy</li><li>Three open trades, by default</li></ul></div>
+      <div class="vp calm"><div class="vph"><b>Stonkr</b><span>One coin at a time</span></div><div class="vcalm" aria-hidden="true"><div class="vcard"><div class="vch"><span class="ico" style="background:hsl(28 40% 92%);color:hsl(28 45% 30%)">GR</span><div><b>Gravel Cat</b><small>41m old</small></div><span class="vcount">3 of 30</span></div><svg class="vcl" viewBox="0 0 240 90"><path d="M4 74C40 70 60 76 90 56S150 42 180 30s40-10 56-18" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round"/></svg><div class="vcx"><span>TP +60%</span><span>SL −25%</span></div></div></div><ul><li>A daily deck that ends</li><li>Exits set before you buy</li><li>Three open trades, by default</li></ul></div>
     </div>
   </div>
   <footer class="ft">
