@@ -565,6 +565,12 @@ function mapCoin(a){
     mine:!!chain.address()&&a.creator===chain.address(),desc:a.description||'',grad:!!a.graduated,curve:a.curve,raised:a.raisedSol,q:a.q,qUsd:a.qUsd,kind:a.kind,feeBps:a.feeBps,tp:a.tp,here:a.here,
     volUsd:a.volumeUsd,likes:a.likes||0,passes:a.passes||0,saves:a.saves||0,trades,sigs:trades.map(t=>t.sig),live:true,creator:a.creator,hl:(a.holders||[]).map(h=>({p:h.pct,tr:h.owner,dev:h.dev?1:0}))};
 }
+// The hero shows a real card: the busiest coin in the deck that is still on its curve, as it looks right now.
+let heroId=null;
+function renderHeroCard(){const el=$('#hcard');if(!el)return;const pool=coins.filter(c=>c.live&&c.img);if(!pool.length)return;
+  const pick=byId(heroId)||[...pool].sort((a,b)=>((b.grad?0:1)-(a.grad?0:1))||((b.volUsd||0)-(a.volUsd||0)))[0];heroId=pick.id;
+  el.innerHTML=ticket(pick,'');const t=el.querySelector('.tk');if(t)drawPage(t,pick,0)}
+document.addEventListener('click',e=>{if(e.target.closest('.hlive')){pinned=heroId;renderStack();toDeck()}});
 async function loadLive(){
   try{
     const j=await (await fetch('/api/coins')).json();CFG.solUsd=j.solUsd||CFG.solUsd;
@@ -572,7 +578,7 @@ async function loadLive(){
     for(const a of j.coins||[]){const m=mapCoin(a),ex=byId(m.id);
       if(ex){const old=new Set(ex.sigs||[]);Object.assign(ex,m);if(!first)for(const t of m.trades)if(t.sig&&!old.has(t.sig))spawnFloat(ex,t)}
       else coins.push(m)}
-    liveLoaded=true;
+    liveLoaded=true;renderHeroCard();
     if(first||!$('#stack .tk'))renderStack();
     bubTargets();tapeR();renderAll();
   }catch(e){console.warn('coins',e)}
