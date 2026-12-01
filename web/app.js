@@ -445,42 +445,49 @@ const A0=(r,i,ring)=>`<circle r="${r+1.8}" fill="${ring}"/><image href="${avU(i)
 const pop=(x,y,inner,t,e=.94)=>`<g transform="translate(${x} ${y})"><g>${RM?'':`<animateTransform attributeName="transform" type="scale" values="0;0;1.25;1;1;0" keyTimes="0;${t};${(t+.04).toFixed(3)};${(t+.07).toFixed(3)};${e};1" dur="6s" repeatCount="indefinite"/>`}${inner}</g></g>`;
 const an=(a,v,kt)=>RM?'':`<animate attributeName="${a}" values="${v}" keyTimes="${kt}" dur="6s" repeatCount="indefinite"/>`;
 const card=(x,y,w,h,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#0f0f12"/><polyline points="${Array.from({length:9},(_,i)=>`${x+6+i*(w-12)/8},${(y+h*.55-(col===UP?i*2.6:-i*1.6)+Math.sin(i*1.7)*4).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/><rect x="${x+8}" y="${y+h-22}" width="${w*.5}" height="6" rx="3" fill="#fff"/><rect x="${x+8}" y="${y+h-12}" width="${w*.32}" height="4" rx="2" fill="#fff" opacity=".4"/>`;
-const s1=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><g transform="translate(6 4) scale(.94)" opacity=".55">${card(84,12,72,98,DN)}</g>
-  <g class="hw1f">${card(82,10,76,100,UP)}<g transform="translate(118 50)">${A0(6,3,UP)}</g><g transform="translate(140 42)">${A0(5,8,UP)}</g>
-  <g class="hw1b"><rect x="88" y="18" width="40" height="20" rx="4" fill="none" stroke="${UP}" stroke-width="2.5" transform="rotate(-14 108 28)"/><text x="108" y="33" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="${UP}" transform="rotate(-14 108 28)">BUY</text></g>
-  <g class="hw1p"><rect x="110" y="18" width="44" height="20" rx="4" fill="none" stroke="${DN}" stroke-width="2.5" transform="rotate(14 132 28)"/><text x="132" y="33" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="${DN}" transform="rotate(14 132 28)">PASS</text></g></g>
-  <g class="hw1u"><rect x="160" y="70" width="62" height="20" rx="10" fill="var(--ink)"/><g transform="translate(170 80)">${A0(7,-1,'var(--ink)')}</g><text x="182" y="85" font-size="13" fill="${UP}" font-family="Geist Mono,monospace">+0.25</text></g>
-  <g class="hw1x"><circle cx="98" cy="132" r="12" fill="var(--bg)" stroke="var(--line)"/><path d="M94 128l8 8m0-8-8 8" stroke="#ff4f5e" stroke-width="2.4" stroke-linecap="round"/></g>
-  <circle cx="120" cy="132" r="8" fill="var(--bg)" stroke="var(--line)"/><path d="M120 127.5l1.4 2.9 3.1.5-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.5z" fill="#3a8dff"/>
-  <g class="hw1h"><circle cx="142" cy="132" r="12" fill="var(--bg)" stroke="var(--line)"/><path d="M143.5 125l-6 8h4l-1 6 6.5-8h-4z" fill="#2bc586"/></g></svg>`;
-const P2=Array.from({length:30},(_,i)=>{const x=i/29;return [18+x*172,92-x**1.5*64+Math.sin(i*1.3)*5*(1-x)]});P2[29]=[190,28];
-const pp=P2.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
-const s2=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><defs><linearGradient id="hw2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${UP}" stop-opacity=".45"/><stop offset="1" stop-color="${UP}" stop-opacity="0"/></linearGradient><clipPath id="hw2c"><rect x="0" y="0" height="150" width="${RM?240:0}">${an('width','0;196;196;0','0;.62;.96;1')}</rect></clipPath></defs>
-  <line x1="12" x2="228" y1="28" y2="28" stroke="${UP}" stroke-dasharray="4 4"/><text x="228" y="20" text-anchor="end" font-size="13" fill="${UP}" font-family="Geist Mono,monospace">TP +60%</text>
-  <line x1="12" x2="228" y1="118" y2="118" stroke="${DN}" stroke-dasharray="4 4"/><text x="228" y="136" text-anchor="end" font-size="13" fill="${DN}" font-family="Geist Mono,monospace">SL −25%</text>
-  <line x1="12" x2="228" y1="92" y2="92" stroke="var(--line)"/>
-  <g clip-path="url(#hw2c)"><path d="M18,118 L${pp.replace(/ /g,' L')} L190,118Z" fill="url(#hw2g)"/><polyline points="${pp}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/></g>
-  ${pop(18,92,A0(7,-1,UP),.02)}${[[7,1,UP],[13,5,UP],[18,9,DN],[23,12,UP]].map(([k,i,cc])=>pop(P2[k][0],P2[k][1]-12,A0(6,i,cc),+(.02+k/29*.6).toFixed(3))).join('')}
-  <circle cx="190" cy="28" r="0" fill="none" stroke="${UP}" stroke-width="2">${an('r','0;0;24;24','0;.63;.76;1')}${an('opacity','0;1;0;0','0;.63;.76;1')}</circle>
-  ${pop(150,52,`<rect x="-34" y="-12" width="68" height="24" rx="12" fill="${UP}"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="#04140c" font-family="Geist,sans-serif">Sold +60%</text>`,.64)}</svg>`;
-const s3=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true">${Array.from({length:10},(_,i)=>{const x=16+i*21,t=+(.04+i*.055).toFixed(3);return `<rect x="${x}" y="16" width="16" height="22" rx="4" fill="var(--line)"/><rect x="${x}" y="16" width="16" height="22" rx="4" fill="var(--ink)" opacity="${RM?1:0}">${an('opacity','0;0;1;1;0',`0;${t};${(t+.02).toFixed(3)};.95;1`)}</rect>`}).join('')}
-  <text x="16" y="60" font-size="13" fill="var(--mute)" font-family="Geist,sans-serif" opacity="${RM?0:1}">${an('opacity','1;1;0;0;1','0;.58;.6;.97;1')}Dealing today's deck</text>
-  <text x="16" y="60" font-size="13" fill="var(--ink)" font-weight="600" font-family="Geist,sans-serif" opacity="${RM?1:0}">${an('opacity','0;0;1;1;0','0;.6;.62;.95;1')}Done for today, 10 / 10</text>
-  ${[0,1,2].map(i=>pop(28+i*22,92,A0(9,[2,6,11][i],UP),+(.08+i*.1).toFixed(2))).join('')}
-  ${pop(98,92,`<circle r="11" fill="var(--bg)" stroke="${DN}" stroke-width="2" stroke-dasharray="3 3"/><path d="M-4-4l8 8m0-8-8 8" stroke="${DN}" stroke-width="2" stroke-linecap="round"/>`,.4,.56)}
-  <text x="16" y="126" font-size="13" fill="var(--mute)" font-family="Geist Mono,monospace">3 / 3 open</text>
-  ${pop(160,92,`<rect x="-44" y="-13" width="88" height="26" rx="13" fill="var(--ink)"/><text y="4.5" text-anchor="middle" font-size="13" fill="var(--bg)" font-family="Geist,sans-serif">Still on plan?</text>`,.3,.5)}
-  <g transform="translate(200 100)"><g class="hw3s"><path d="M-8 0v-7a8 8 0 0 1 16 0v7" fill="none" stroke="var(--ink)" stroke-width="2.4"/></g><rect x="-13" y="-1" width="26" height="22" rx="5" fill="var(--ink)"/><circle cy="9" r="2.5" fill="var(--bg)"/></g></svg>`;
-const bz=u=>{const a=[16,132],b=[80,130],c2=[140,106],d=[180,38],m=1-u;return [m**3*a[0]+3*m*m*u*b[0]+3*m*u*u*c2[0]+u**3*d[0],m**3*a[1]+3*m*m*u*b[1]+3*m*u*u*c2[1]+u**3*d[1]]};
-const s4=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><path d="M16 132C80 130 140 106 180 38" fill="none" stroke="var(--line)" stroke-width="3"/>
-  <path d="M16 132C80 130 140 106 180 38" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="${RM?0:260}">${an('stroke-dashoffset','260;0;0;260','0;.66;.96;1')}</path>
-  ${[.15,.3,.45,.6,.78].map((u,i)=>{const[x,y]=bz(u);return pop(x.toFixed(1),(y-14).toFixed(1),A0(7,[1,4,7,10,13][i],UP),+(u*.66).toFixed(3))}).join('')}
-  ${RM?'':`<circle r="5" fill="${UP}"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.66;1" calcMode="linear" path="M16 132C80 130 140 106 180 38"/></circle>`}
-  <circle cx="200" cy="38" r="16" fill="none" stroke="${UP}" stroke-width="2" opacity="0">${an('r','16;16;34;34','0;.7;.86;1')}${an('opacity','0;0;.9;0','0;.7;.71;.86')}</circle>
-  ${pop(200,38,`<circle r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><circle r="6" fill="var(--ink)"/>`,.68)}
-  ${pop(226,72,`<text text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)" font-family="Geist,sans-serif">Raydium pool</text>`,.72)}
-  <rect x="16" y="142" width="120" height="4" rx="2" fill="var(--line)"/><rect x="16" y="142" width="${RM?120:0}" height="4" rx="2" fill="${UP}">${an('width','0;120;120;0','0;.66;.96;1')}</rect></svg>`;
-const ST=[[s1,'Swipe','Right buys at your preset size. Left passes. Up saves it to your watchlist. Made a mistake? Undo brings back the last pass.'],[s2,'Exits set at buy','A stop-loss goes on with every buy, and a take-profit if you switch it on. You see who else is buying and selling, and the trade closes itself.'],[s3,'Limits built in','A daily deck, a cap on open trades, a hold lock and check-ins. That is what stops you hopping from coin to coin.'],[s4,'Launch on Raydium','Buyers fill a Raydium LaunchLab bonding curve. When it is full, liquidity moves to a Raydium pool on its own.']];
+const AQ='#58d9e6',F1='font-family="Outfit Variable,Outfit,sans-serif"',FM='font-family="Geist Mono Variable,Geist Mono,monospace"';
+const tile=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#0d2126" stroke="${o.s||'rgba(150,215,225,.22)'}" stroke-width="1.2"/>`;
+const spark=(x,y,w,h,col,up=1)=>`<polyline points="${Array.from({length:10},(_,i)=>`${(x+i*w/9).toFixed(1)},${(y+h-(up?i/9:1-i/9)*h*.8+Math.sin(i*1.9)*h*.13).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const coinCard=(col,tk,pair,up)=>`${tile(78,12,84,108)}<circle cx="98" cy="32" r="10" fill="${col}"/><rect x="114" y="25" width="36" height="6" rx="3" fill="#e9f4f5"/><rect x="114" y="35" width="22" height="4" rx="2" fill="#e9f4f5" opacity=".35"/>${spark(88,52,64,30,up?UP:DN,up)}<rect x="88" y="94" width="${pair.length*5.6+16}" height="16" rx="8" fill="rgba(88,217,230,.16)" stroke="rgba(88,217,230,.4)" stroke-width="1"/><text x="96" y="105.500" font-size="9.500" font-weight="600" fill="#8fe9f2" ${F1}>vs ${pair}</text>`;
+const s1=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true">
+  <g class="a1l"><circle cx="34" cy="66" r="17" fill="none" stroke="${DN}" stroke-width="1.6" opacity=".5"/><path d="M39 59l-8 7 8 7" fill="none" stroke="${DN}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="a1r"><circle cx="206" cy="66" r="17" fill="none" stroke="${UP}" stroke-width="1.6" opacity=".5"/><path d="M201 59l8 7-8 7" fill="none" stroke="${UP}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g opacity=".4" transform="translate(12 7) scale(.9)">${tile(78,12,84,108)}</g>
+  <g class="a1b2">${coinCard('#f5a524','B','SOL',0)}</g>
+  <g class="a1c">${coinCard(AQ,'A','NVDAx',1)}
+    <g class="a1s"><rect x="92" y="54" width="56" height="24" rx="6" fill="#061013" stroke="${UP}" stroke-width="2.4" transform="rotate(-10 120 66)"/><text x="120" y="71.500" text-anchor="middle" font-size="15" font-weight="800" fill="${UP}" transform="rotate(-10 120 66)" ${F1}>BUY</text></g></g>
+  <g class="a1p"><rect x="90" y="54" width="60" height="24" rx="6" fill="#061013" stroke="${DN}" stroke-width="2.4" transform="rotate(10 120 66)"/><text x="120" y="71.500" text-anchor="middle" font-size="15" font-weight="800" fill="${DN}" transform="rotate(10 120 66)" ${F1}>PASS</text></g>
+  <g class="a1u"><rect x="168" y="96" width="64" height="22" rx="11" fill="${UP}"/><text x="200" y="111" text-anchor="middle" font-size="11.500" font-weight="700" fill="#04140c" ${FM}>+0.25 SOL</text></g>
+  <text x="120" y="141" text-anchor="middle" font-size="10.500" fill="#7d979c" ${F1}>left to pass · right to buy</text></svg>`;
+const P2=Array.from({length:26},(_,i)=>{const x=i/25;return [20+x*170,104-x**1.4*70+Math.sin(i*1.25)*6*(1-x*.7)]});P2[25]=[190,30];
+const d2='M'+P2.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L');
+const s2=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true"><defs><linearGradient id="a2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${UP}" stop-opacity=".38"/><stop offset="1" stop-color="${UP}" stop-opacity="0"/></linearGradient></defs>
+  <line x1="14" x2="226" y1="30" y2="30" stroke="${UP}" stroke-width="1.4" stroke-dasharray="4 5"/><rect x="170" y="8" width="56" height="17" rx="8.500" fill="rgba(61,220,151,.16)"/><text x="198" y="20" text-anchor="middle" font-size="10.500" font-weight="600" fill="${UP}" ${FM}>TP +60%</text>
+  <line x1="14" x2="226" y1="124" y2="124" stroke="${DN}" stroke-width="1.4" stroke-dasharray="4 5"/><rect x="170" y="129" width="56" height="17" rx="8.500" fill="rgba(255,107,107,.14)"/><text x="198" y="141" text-anchor="middle" font-size="10.500" font-weight="600" fill="${DN}" ${FM}>SL −25%</text>
+  <line x1="14" x2="226" y1="104" y2="104" stroke="rgba(150,215,225,.18)"/><text x="30" y="118" font-size="9.500" fill="#7d979c" ${F1}>your buy</text>
+  <path class="a2f" d="${d2} L190,124 L20,124Z" fill="url(#a2g)"/>
+  <path class="a2l" d="${d2}" pathLength="100" fill="none" stroke="#e9f4f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="104" r="5" fill="#061013" stroke="${AQ}" stroke-width="2.4"/>
+  <g class="a2d"><circle cx="190" cy="30" r="13" fill="none" stroke="${UP}" stroke-width="2" class="a2r"/><circle cx="190" cy="30" r="5.500" fill="${UP}"/></g>
+  <g class="a2s"><rect x="100" y="42" width="78" height="26" rx="13" fill="${UP}"/><text x="139" y="59.500" text-anchor="middle" font-size="12.500" font-weight="700" fill="#04140c" ${F1}>Sold +60%</text></g></svg>`;
+const s3=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true">
+  <text x="16" y="24" font-size="10.500" fill="#7d979c" ${F1}>Today's deck</text><text x="224" y="24" text-anchor="end" font-size="10.500" font-weight="600" fill="#e9f4f5" ${FM}>10 cards</text>
+  ${Array.from({length:10},(_,i)=>`<rect x="${16+i*21.200}" y="34" width="17" height="26" rx="5" fill="rgba(150,215,225,.12)"/><rect class="a3p" style="animation-delay:${(i*.42).toFixed(2)}s" x="${16+i*21.200}" y="34" width="17" height="26" rx="5" fill="${i<9?AQ:UP}"/>`).join('')}
+  <text x="16" y="86" font-size="10.500" fill="#7d979c" ${F1}>Open trades</text>
+  ${[0,1,2].map(i=>`<circle cx="${28+i*30}" cy="108" r="11" fill="none" stroke="rgba(150,215,225,.25)" stroke-width="1.6" stroke-dasharray="3 3"/><circle class="a3o" style="animation-delay:${(.5+i*1.1).toFixed(2)}s" cx="${28+i*30}" cy="108" r="11" fill="${['#f5a524',AQ,'#b98cff'][i]}"/>`).join('')}
+  <text x="112" y="112" font-size="10.500" font-weight="600" fill="#e9f4f5" ${FM}>3 / 3</text>
+  <g class="a3d"><rect x="138" y="88" width="88" height="40" rx="12" fill="#0d2126" stroke="rgba(61,220,151,.5)" stroke-width="1.2"/><path d="M152 108l5 5 9-10" fill="none" stroke="${UP}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="172" y="105" font-size="10.500" font-weight="700" fill="#e9f4f5" ${F1}>Done for</text><text x="172" y="118" font-size="10.500" font-weight="700" fill="#e9f4f5" ${F1}>today</text></g></svg>`;
+const PR=[['SOL','#b98cff'],['STONK',AQ],['SPYx','#f5a524'],['NVDAx',UP]];
+const s4=`<svg viewBox="0 0 240 150" class="anim" aria-hidden="true">
+  <circle cx="62" cy="52" r="26" fill="#0d2126" stroke="${AQ}" stroke-width="2"/><text x="62" y="49" text-anchor="middle" font-size="9.500" fill="#7d979c" ${F1}>your</text><text x="62" y="62" text-anchor="middle" font-size="12.500" font-weight="700" fill="#e9f4f5" ${F1}>coin</text>
+  <path d="M100 46l12 12m0-12-12 12" stroke="#7d979c" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="162" cy="52" r="30" fill="none" stroke="rgba(150,215,225,.2)" stroke-width="1.4" stroke-dasharray="3 5" class="a4o"/>
+  ${PR.map(([n,cl],i)=>`<g class="a4q" style="animation-delay:${i*2}s"><circle cx="162" cy="52" r="23" fill="${cl}"/><text x="162" y="56.500" text-anchor="middle" font-size="${n.length>4?10.500:12.500}" font-weight="800" fill="#04140c" ${F1}>${n}</text></g>`).join('')}
+  <text x="16" y="108" font-size="10.500" fill="#7d979c" ${F1}>Curve</text><text x="224" y="108" text-anchor="end" font-size="10.500" font-weight="600" fill="#e9f4f5" ${F1}>Raydium pool</text>
+  <rect x="16" y="118" width="208" height="10" rx="5" fill="rgba(150,215,225,.12)"/><rect class="a4b" x="16" y="118" width="208" height="10" rx="5" fill="url(#a4g)"/>
+  <defs><linearGradient id="a4g" x1="0" x2="1"><stop offset="0" stop-color="${AQ}"/><stop offset="1" stop-color="${UP}"/></linearGradient></defs>
+  <g class="a4e"><circle cx="224" cy="123" r="11" fill="#061013" stroke="${UP}" stroke-width="2.4"/><path d="M219 123l4 4 6-7" fill="none" stroke="${UP}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const ST=[[s1,'Swipe','Right buys at your preset size. Left passes. Up saves it to your watchlist. Made a mistake? Undo brings back the last pass.'],[s2,'Exits set at buy','A stop-loss goes on with every buy, and a take-profit if you switch it on. You see who else is buying and selling, and the trade closes itself.'],[s3,'Limits built in','A daily deck, a cap on open trades, a hold lock and check-ins. That is what stops you hopping from coin to coin.'],[s4,'Pick a pair, launch','Launch on StonkFun against SOL, STONK or a stock token. Buyers fill the curve, then liquidity moves to a Raydium pool on its own.']];
 $('#steps').innerHTML=ST.map(([g,h,p],i)=>`<div class="step">${g}<small>0${i+1}</small><h4>${h}</h4><p>${p}</p></div>`).join('');
 }
 function renderHead(){$('#hBal').textContent=LIVE&&!chain.address()?'—':bal.toFixed(LIVE?3:2);$('#hOpen').textContent=`${pos.length}/${S.maxOpen}`}
