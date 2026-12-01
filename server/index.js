@@ -1,4 +1,4 @@
-// Stonkr server: serves the app, hosts token metadata, keeps a live view of StonkFun coins
+// Paired server: serves the app, hosts token metadata, keeps a live view of StonkFun coins
 // (read from Raydium LaunchLab), and proxies RPC so the key stays private.
 import express from 'express'
 import crypto from 'node:crypto'
@@ -6,7 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { selftest, swapApi } from './selftest.js'
 import fs from 'node:fs'
-import { stonk, PLATFORMS, PLATFORM_IDS, fetchCoins, fetchByMints, refreshQuotes, quoteUsd, worthShowing, launchPresets, sampleActivity } from './stonk.js'
+import { stonk, PLATFORMS, PLATFORM_IDS, fetchCoins, fetchByMints, refreshQuotes, quoteUsd, worthShowing, launchPresets, sampleActivity, LAUNCH } from './stonk.js'
 import { xLink } from '../shared/links.js'
 import { initDb, saveMeta, getMeta, saveCoin, listCoins, bumpSwipe, listSwipes } from './db.js'
 import { RPC_URL, getSolUsd, readPools, apiTrades, apiKline, rpcTrades, topHolders } from './chain.js'
@@ -125,7 +125,7 @@ app.get('/api/selftest/:what', async (req, res) => {
 })
 
 // The pairs a new coin can launch against, sized like the newest StonkFun launch on each
-app.get('/api/launch-config', (req, res) => res.json({ platformId: PLATFORMS.standard, presets: launchPresets() }))
+app.get('/api/launch-config', (req, res) => res.json({ ...LAUNCH, presets: launchPresets() }))
 app.get('/api/status', (req, res) => res.json({ coins: state.coins.size, updated: state.updated, error: stonk.error, quotes: stonk.quotes.size, presets: launchPresets().map(p => p.symbol) }))
 
 app.get('/api/coins', (req, res) => {
@@ -242,7 +242,7 @@ app.get(/^\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/, (req, res, next) => {
   const mint = req.params[0], live = state.coins.get(mint), c = live
   if (!c) return next()
   try { indexHtml ||= fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8') } catch { return next() }
-  const title = `${c.name} ($${c.symbol}) on Stonkr`
+  const title = `${c.name} ($${c.symbol}) on Paired`
   const img = (c.image || '/pfp.png').startsWith('http') ? c.image : BASE + (c.image || '/pfp.png')
   const tags = `<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(c.description || 'Swipe right on your next stonk.')}"><meta property="og:image" content="${esc(img)}"><meta property="og:url" content="${BASE}/coin/${mint}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:image" content="${esc(img)}">`
   res.type('html').send(indexHtml.replace(/<title>[^<]*<\/title>/, '').replace(/<meta property="og:(title|description|image|url)"[^>]*>/g, '').replace(/<meta name="twitter:(card|title|image)"[^>]*>/g, '').replace('</head>', tags + '</head>'))
@@ -252,7 +252,7 @@ app.get(/^\/(?!api|m\/).*/, (req, res) => res.sendFile(path.join(root, 'dist', '
 await initDb()
 try { state.swipes = await listSwipes() } catch (e) { console.warn('swipes', e.message) }
 app.listen(PORT, () => {
-  console.log(`stonkr on ${BASE}`)
+  console.log(`paired on ${BASE}`)
   if (!process.env.RPC_URL) console.warn('RPC_URL not set: using the public mainnet RPC, which is slow and rate limited')
 })
 loop(); setInterval(loop, 15_000)

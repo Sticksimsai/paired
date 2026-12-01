@@ -31,8 +31,8 @@ const DESCS=['A cat that only eats gravel. Community runs the memes, dev holds a
 const NAMES=[["Gravel Cat","GRVL"],["Moonwick","WICK"],["Sir Toast","TOAST"],["Pebble Duck","PBDK"],["Wet Frog","WETF"],["Lampy","LAMP"],["Gumbo","GUMBO"],["Night Snail","SNAIL"],["Cloud Goat","CGOAT"],["Bean Theory","BEAN"],["Mr Spoon","SPOON"],["Tiny Whale","TWHL"],["Owl Tax","OWLT"],["Soft Rock","SROCK"],["Parsley","PARS"],["Kettle","KTL"],["Glum Bear","GLUM"],["Orbit Pug","OPUG"]];
 const DEF={size:.25,tp:60,sl:25,tpOn:false,slOn:true,lock:120,budget:30,maxOpen:3,breakEvery:8};
 let S={...DEF},stats={closed:0,wins:0,net:0,best:0};
-try{Object.assign(S,JSON.parse(localStorage.getItem('stonkr.s')||'{}'));Object.assign(stats,JSON.parse(localStorage.getItem('stonkr.st.'+(LIVE?'live':'practice'))||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('stonkr.s',JSON.stringify(S));localStorage.setItem('stonkr.st.'+(LIVE?'live':'practice'),JSON.stringify(stats))}catch(e){}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('paired.s')||'{}'));Object.assign(stats,JSON.parse(localStorage.getItem('paired.st.'+(LIVE?'live':'practice'))||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('paired.s',JSON.stringify(S));localStorage.setItem('paired.st.'+(LIVE?'live':'practice'),JSON.stringify(stats))}catch(e){}};
 // take-profit became opt-in: apply the new default once to settings saved before the change
 if(!S.v2){S.tpOn=false;S.v2=1;save()}
 let pinned=null,bal=10,streak=0,swipes=0,checkin=false,filter='all',pseg='open',nid=0,view='trade';
@@ -80,7 +80,7 @@ function ticket(c,k){
   <div class="cov"><div class="nmrow"><span class="pf"${c.img?'':` style="background:hsl(${c.hue} 55% 34%)"`}>${c.img?`<img src="${esc(c.img)}" alt="" draggable="false">`:esc((c.tick||c.name||'').slice(0,2))}</span><div class="nm"><div class="n1"><h2>${esc(c.name)}</h2><b class="tkr">$${esc(c.tick||'')}</b><span>${age(c.age)}</span></div>
   ${c.mint?`<button class="ca" type="button" data-ca="${esc(c.mint)}" aria-label="Copy contract address"><span>${esc(c.mint.slice(0,6))}…${esc(c.mint.slice(-6))}</span><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.7A2.2 2.2 0 0 0 10.8 3.5H5.7A2.2 2.2 0 0 0 3.5 5.7v5.1A2.2 2.2 0 0 0 5.7 13H7"/></svg></button>`:c.mine?`<span class="ca off">Address is set at launch</span>`:''}</div></div>
   <div class="pxrow"><b data-mc="${c.id}">${fmt$(c.mc)}</b><span class="num ${cls(g)}" data-ch="${c.id}">${pct(g)}</span></div>
-  <div class="tags2"><span class="lv">${c.mine?'Your launch':c.grad?'Raydium pool':'Curve '+cu.toFixed(0)+'%'}</span>${c.q?`<span class="pr">vs ${esc(c.q)}</span>`:''}<span>Dev ${c.dev}%</span><span>Top 10 ${c.top10}%</span>${c.live?`<span>Vol ${fmt$(c.volUsd||0)}</span>`:`<span>${c.holders} holder${c.holders===1?'':'s'}</span>`}</div></div>
+  <div class="tags2"><span class="lv">${c.mine?'Your launch':c.grad?'Raydium pool':'Curve '+cu.toFixed(0)+'%'}</span>${c.q?`<span class="pr">vs ${esc(c.q)}</span>`:''}${c.feeBps?`<span class="rw">${c.feeBps/100}% rewards</span>`:''}<span>Dev ${c.dev}%</span><span>Top 10 ${c.top10}%</span>${c.live?`<span>Vol ${fmt$(c.volUsd||0)}</span>`:`<span>${c.holders} holder${c.holders===1?'':'s'}</span>`}</div></div>
   <i class="glare"></i><span class="stamp b">BUY</span><span class="stamp p">PASS</span><span class="stamp s">SAVED</span></article>`;
 }
 function chartSVG(c,W,H){
@@ -141,7 +141,7 @@ function renderStack(){
   const st=$('#stack');
   if(swipes>=S.budget){st.innerHTML=`<div class="empty"><b>Done for today</b><p>${S.budget} of ${S.budget} cards used. Open trades keep running.</p>${swiped.size?'<div><button class="sm" data-swl>See swiped cards</button></div>':''}</div>`}
   else if(checkin){const pnl=pos.reduce((a,p)=>a+p.sol*(cur(p)-1),0);st.innerHTML=`<div class="empty"><b>Pause</b><p>${pos.length} open · <span class="num ${cls(pnl)}">${sol(pnl)} SOL</span></p><p>Still on plan?</p><div><button class="sm" id="goOn">Continue</button></div></div>`}
-  else{const d=deck();if(d[0]&&d[0].id!==lastTop){lastTop=d[0].id;cpage=0;renderStack.deal=1}st.innerHTML=d.length?d.slice(0,2).map((c,i)=>ticket(c,i?'n1':'top')).reverse().join(''):LIVE&&!coins.length&&!liveLoaded?`<div class="skel">Loading live coins…</div>`:LIVE&&!coins.length?`<div class="empty"><b>${liveLoaded?'No Stonkr launches yet':'Loading coins'}</b><p>${liveLoaded?'Be the first to launch a coin on Stonkr.':'Fetching live launches from Raydium.'}</p>${liveLoaded?'<div><button class="sm" data-go="launch">Launch a coin</button></div>':''}</div>`:`<div class="empty"><b>Nothing here</b><p>${LIVE?'You have seen every live coin in this filter. New launches show up here.'+(swiped.size?'</p><div><button class="sm" data-swl>See swiped cards</button></div><p hidden>':''):'No coins match this filter yet.'}</p></div>`;
+  else{const d=deck();if(d[0]&&d[0].id!==lastTop){lastTop=d[0].id;cpage=0;renderStack.deal=1}st.innerHTML=d.length?d.slice(0,2).map((c,i)=>ticket(c,i?'n1':'top')).reverse().join(''):LIVE&&!coins.length&&!liveLoaded?`<div class="skel">Loading live coins…</div>`:LIVE&&!coins.length?`<div class="empty"><b>${liveLoaded?'No Paired launches yet':'Loading coins'}</b><p>${liveLoaded?'Be the first to launch a coin on Paired.':'Fetching live launches from Raydium.'}</p>${liveLoaded?'<div><button class="sm" data-go="launch">Launch a coin</button></div>':''}</div>`:`<div class="empty"><b>Nothing here</b><p>${LIVE?'You have seen every live coin in this filter. New launches show up here.'+(swiped.size?'</p><div><button class="sm" data-swl>See swiped cards</button></div><p hidden>':''):'No coins match this filter yet.'}</p></div>`;
     st.querySelectorAll('.tk').forEach(el=>drawPage(el,byId(el.dataset.id),el.classList.contains('top')?cpage:0))}
   if(renderStack.deal){renderStack.deal=0;if(!RM)st.querySelector('.tk.top')?.animate([{transform:'translateY(14px) scale(.95)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.34,1.56,.64,1)'})}
   const ub=$('#bUndo');if(ub)ub.disabled=!passes.length||swipes>=S.budget;
@@ -226,7 +226,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.preset){applyPreset(t.dataset.preset);$('#wm').classList.remove('on');if(view==='profile')renderPtab()}
   if(t.dataset.pin){pinned=t.dataset.pin;seen.delete(pinned);checkin=false;go('trade');renderStack();setTimeout(toDeck,60)}
   if(t.dataset.doc){document.getElementById(t.dataset.doc)?.scrollIntoView({behavior:RM?'auto':'smooth'});document.querySelectorAll('#toc button').forEach(b=>b.classList.toggle('on',b===t))}
-  if(t.dataset.mode2){try{localStorage.setItem('stonkr.mode',t.dataset.mode2)}catch(e){}location.reload()}
+  if(t.dataset.mode2){try{localStorage.setItem('paired.mode',t.dataset.mode2)}catch(e){}location.reload()}
   if(t.id==='pConnect')openWallet();
   if(t.id==='pDisc')chain.disconnect();
   if(t.id==='limTune'){$('#wm').classList.remove('on');ptab='limits';go('profile')}
@@ -299,7 +299,7 @@ function renderPrev(){const v=lv(),mc1=mcAfter(v.buy),hist=Array.from({length:60
   $('#cName').textContent=`${$('#lName').value.length}/24`;$('#cTick').textContent=`${$('#lTick').value.length}/8`;$('#cDesc').textContent=`${$('#lDesc').value.length}/160`;
   document.querySelectorAll('#bchips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.buy===v.buy));
   $('#buyInfo').innerHTML=v.buy>0?`You get about <b>${shareOf(v.buy).toFixed(2)}%</b> of supply, bought in the same transaction as the launch so nobody gets in first. Market cap after: <b>${fmt$(mc1)}</b>.`:LP.symbol==='SOL'?`No first buy. Your coin starts near ${fmt$(START_())} and anyone can buy first.`:`A first buy in the launch transaction only works for SOL pairs. Buy your ${LP.symbol} coin from the deck right after it launches.`;
-  $('#lFoot').textContent=LIVE?`You pay ${v.buy>0?v.buy+' SOL plus ':''}Solana network fees. Trades on the curve carry StonkFun's 1% fee and Raydium's 0.25%. Stonkr adds nothing.`:'Practice mode. Nothing is sent on-chain.'}
+  $('#lFoot').textContent=LIVE?`You pay ${v.buy>0?v.buy+' SOL plus ':''}Solana network fees. Your coin pays holders a 1% reward on every transfer. Curve trades also carry StonkFun's 1% fee and Raydium's 0.25%. Paired adds nothing.`:'Practice mode. Nothing is sent on-chain.'}
 function readImg(f){if(!f)return;if(!/^image\/(png|jpeg|gif|webp)$/.test(f.type)){toast('Use a PNG, JPG, GIF or WEBP image',{type:'err'});return}if(f.size>2e6){toast('Image must be under 2 MB',{type:'err'});return}
   const r=new FileReader();r.onload=()=>{limg=r.result;$('#lPv').innerHTML=`<img alt="" src="${esc(limg)}">`;$('#lDrop').classList.add('has');$('#lDrop b').textContent='Change image';renderPrev()};r.readAsDataURL(f)}
 $('#lImg').onchange=e=>readImg(e.target.files[0]);
@@ -505,12 +505,12 @@ const I=(d)=>`<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="cu
 const NAV=[['trade','Trade',I('<rect x="4" y="3" width="10" height="14" rx="2"/><path d="M16.5 6v9.5a2 2 0 0 1-2 2H7"/>')],['positions','Positions',I('<path d="M3 17h14M6 13V9M10 13V5M14 13V8"/>')],['launch','Launch',I('<path d="M10 3v14M3 10h14"/>')],['docs','Docs',I('<path d="M5 3h7l3 3v11H5z"/><path d="M8 9h4M8 12h4"/>')],['profile','Profile',I('<circle cx="10" cy="7" r="3"/><path d="M4 17a6 6 0 0 1 12 0"/>')]];
 function navInd(){const nv=$('#nav'),b=nv.querySelector('[aria-current]'),i=nv.querySelector('.ind');if(!i)return;if(!b){i.style.opacity=0;return}const pad=Math.min(12,b.offsetWidth*.22);i.style.opacity=1;i.style.width=b.offsetWidth-pad*2+'px';i.style.transform=`translateX(${b.offsetLeft+pad}px)`}
 addEventListener('resize',navInd);document.fonts?.ready?.then(navInd);
-const TITLES={trade:'Stonkr · Swipe right on your next stonk',positions:'Positions · Stonkr',launch:'Launch a coin · Stonkr',docs:'Docs · Stonkr',profile:'Profile · Stonkr',admin:'Platform · Stonkr'};
+const TITLES={trade:'Paired · Swipe right on your next stonk',positions:'Positions · Paired',launch:'Launch a coin · Paired',docs:'Docs · Paired',profile:'Profile · Paired',admin:'Platform · Paired'};
 const routeV=()=>{const p=location.hash.slice(1)||location.pathname.replace(/^\/+|\/+$/g,'')||'trade',m=/^coin\/([1-9A-HJ-NP-Za-km-z]{32,44})$/.exec(p);if(m){coinPage=m[1];pinned=m[1];seen.delete(m[1]);filter='all';return 'trade'}coinPage=null;return p};let coinPage=null;
 function go(v,mode='push'){if(v==='settings'||v==='results'){if(v==='settings')ptab='limits';v='profile'}if(!NAV.some(n=>n[0]===v)&&v!=='admin')v='trade';view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   const nv=$('#nav');if(!nv.children.length)nv.innerHTML=NAV.map(([k,l,ic])=>`<button data-go="${k}">${ic}<span>${l}</span></button>`).join('')+'<i class="ind"></i>';
   nv.querySelectorAll('button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));navInd();
-  {const path=v==='trade'?(coinPage&&mode!=='push'?'/coin/'+coinPage:'/'):'/'+v;if(mode==='push')coinPage=null;if(location.pathname!==path||location.hash)history[mode==='push'?'pushState':'replaceState'](null,'',path);document.title=TITLES[v]||'Stonkr'}
+  {const path=v==='trade'?(coinPage&&mode!=='push'?'/coin/'+coinPage:'/'):'/'+v;if(mode==='push')coinPage=null;if(location.pathname!==path||location.hash)history[mode==='push'?'pushState':'replaceState'](null,'',path);document.title=TITLES[v]||'Paired'}
   if(v==='positions')renderPos();if(v==='profile')renderProfile();if(v==='launch'){renderPrev();drawCurve()}if(v==='admin')renderAdmin();if(v==='trade'){bubKick();vKick()}$('main').scrollTop=0}
 // a coin link opens on its card, not on the top of the page
 setTimeout(()=>{if(coinPage)$('#stack')?.scrollIntoView({block:'center'})},900);
@@ -547,7 +547,7 @@ setInterval(tick,1000);
 // ================= live mode: wallet, real launches and trades on Raydium LaunchLab =================
 var liveLoaded=false;
 const errMsg=e=>{const m=String(e?.message||e||'Something went wrong');return /reject|denied|cancel|declin/i.test(m)?'Cancelled in your wallet':m.length>160?m.slice(0,157)+'…':m};
-const posKey=()=>'stonkr.pos.'+(chain.address()||'none');
+const posKey=()=>'paired.pos.'+(chain.address()||'none');
 function savePos(){if(!LIVE)return;try{localStorage.setItem(posKey(),JSON.stringify({pos:pos.map(({busy,...p})=>p),recent:recent.slice(0,60),watch:watch.slice(0,60)}))}catch(e){}}
 function loadPos(){if(!LIVE)return;pos.length=0;recent.length=0;watch.length=0;try{const j=JSON.parse(localStorage.getItem(posKey())||'{}');pos.push(...(j.pos||[]));recent.push(...(j.recent||[]));watch.push(...(j.watch||[]))}catch(e){}renderAll()}
 async function refreshBal(){if(!LIVE||!chain.address())return;try{bal=await chain.solBalance();renderHead()}catch(e){}}
@@ -613,7 +613,7 @@ async function liveLaunch(v){
     const r=await fetch('/api/metadata',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v.name,symbol:v.tick,description:v.desc,twitter:v.x||'',mint:pair.publicKey.toBase58(),image:limg,creator:chain.address()})});
     const meta=await r.json();if(!r.ok)throw new Error(meta.error||'Upload failed');
     set(1);
-    const res=await chain.launch({platformId:CFG.launchPlatform,preset:LP,name:v.name,symbol:v.tick,uri:meta.uri,buySol:v.buy,pair},s=>{if(s==='sent')set(2)});
+    const res=await chain.launch({platformId:CFG.launchPlatform,fee:CFG.launchFee,preset:LP,name:v.name,symbol:v.tick,uri:meta.uri,buySol:v.buy,pair},s=>{if(s==='sent')set(2)});
     set(3);
     await fetch('/api/launched',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({metaId:meta.id,mint:res.mint,poolId:res.poolId,signature:res.sig,creator:chain.address()})});
     await loadLive();
@@ -645,19 +645,19 @@ function openWallet(){
 let lastAddr=null;
 function walletUi(){const a=chain.address(),w=$('#wallet');w.classList.toggle('need',!a);w.innerHTML=a?`<img alt="" src="${addrAv(a)}">${esc(short(a))}`:'Connect wallet';
   for(const c of coins)if(c.live)c.mine=!!a&&c.creator===a;loadPos();refreshBal();renderHead();if(view==='profile')renderProfile();if(view==='admin')renderAdmin();
-  if(a&&a!==lastAddr){let seenOnb=true;try{seenOnb=!!localStorage.getItem('stonkr.onb.'+a);localStorage.setItem('stonkr.onb.'+a,'1')}catch(e){}
+  if(a&&a!==lastAddr){let seenOnb=true;try{seenOnb=!!localStorage.getItem('paired.onb.'+a);localStorage.setItem('paired.onb.'+a,'1')}catch(e){}
     if(!seenOnb)setTimeout(()=>modal(`<h3 class="ovh">Set your limits</h3><p class="mute" style="margin:0 0 14px">Pick a pace before you start. These cap how many coins you see and hold, and set your exits.</p>${presetBtns()}<button class="sm" id="limTune">Fine-tune in Profile</button>`),120)}
   lastAddr=a}
 
-async function renderFees(){const el=$('#fees');if(el)el.innerHTML='<p class="note">Fees on StonkFun coins are set and collected by StonkFun. Stonkr adds no fee of its own.</p>'}
+async function renderFees(){const el=$('#fees');if(el)el.innerHTML='<p class="note">Fees and holder rewards on StonkFun coins are set, collected and paid out by StonkFun. Paired adds no fee of its own.</p>'}
 function renderAdmin(){}
 function renderPairs(){const el=$('#qchips');if(!el)return;el.innerHTML=QPAIRS.map(p=>`<button type="button" data-q="${esc(p.quote)}" aria-pressed="${p.quote===LP.quote}">${p.logo?`<img alt="" src="${esc(p.logo)}" onerror="this.remove()">`:''}${esc(p.symbol)}</button>`).join('')||'<span class="mute">Loading pairs…</span>';
   const h=$('#qInfo');if(h)h.textContent=LP.symbol==='SOL'?'Priced in SOL, like any memecoin.':`Priced in ${LP.symbol}. When ${LP.symbol} moves, your coin's dollar price moves with it.`}
 document.addEventListener('click',e=>{const b=e.target.closest('#qchips [data-q]');if(!b)return;const p=QPAIRS.find(x=>x.quote===b.dataset.q);if(!p)return;LP=p;renderPairs();renderPrev();drawCurve()});
-function loadPairs(){fetch('/api/launch-config').then(r=>r.json()).then(j=>{QPAIRS=j.presets||[];CFG.launchPlatform=j.platformId;LP=QPAIRS.find(p=>p.quote===LP.quote)||QPAIRS[0]||LP;renderPairs();if(view==='launch'){renderPrev();drawCurve()}}).catch(()=>{})}
+function loadPairs(){fetch('/api/launch-config').then(r=>r.json()).then(j=>{QPAIRS=j.presets||[];CFG.launchPlatform=j.platformId;CFG.launchFee={feeBps:j.feeBps,maxFee:j.maxFee};LP=QPAIRS.find(p=>p.quote===LP.quote)||QPAIRS[0]||LP;renderPairs();if(view==='launch'){renderPrev();drawCurve()}}).catch(()=>{})}
 
 // ----- mode switch and boot
-document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.mode==='live')===LIVE);b.onclick=()=>{try{localStorage.setItem('stonkr.mode',b.dataset.mode)}catch(e){}location.reload()}});
+document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.mode==='live')===LIVE);b.onclick=()=>{try{localStorage.setItem('paired.mode',b.dataset.mode)}catch(e){}location.reload()}});
 document.body.classList.toggle('practice',!LIVE);
 if(LIVE){
   bal=0;

@@ -7,6 +7,9 @@ export const PLATFORMS = {
   reward: process.env.SF_REWARD || '6BwHHDg3u1854jC8PDLXvR4spTcLNaoBxLJNGC4nTESt',
 }
 export const PLATFORM_IDS = new Set(Object.values(PLATFORMS))
+// Launches from this site are StonkFun reward coins: a 1% transfer fee that StonkFun pays out to holders.
+// The fee cap matches StonkFun's own reward launches (no cap below the full supply).
+export const LAUNCH = { platformId: PLATFORMS.reward, feeBps: 100, maxFee: '1000000000000000' }
 export const SOL = 'So11111111111111111111111111111111111111112'
 const MINT_HOST = 'https://launch-mint-v1.raydium.io'
 const API_V3 = 'https://api-v3.raydium.io'
@@ -45,7 +48,7 @@ export function fromRow(r) {
 
 function notePreset(r) {
   const b = r.mintB
-  if (!b?.address || r.platformInfo?.pubKey !== PLATFORMS.standard || Number(r.transferFeeBasePoints)) return
+  if (!b?.address || !PLATFORM_IDS.has(r.platformInfo?.pubKey)) return
   // the starting market cap tells the two StonkFun curve sizes apart; the small one is the default
   const p = { quote: b.address, symbol: qSym(b.symbol), decimals: b.decimals, program: b.programId, logo: b.logoURI || '', configId: r.configId,
     supply: '1000000000000000', totalSellA: String(r.totalSellA), totalFundRaisingB: String(r.totalFundRaisingB), at: r.createAt }
@@ -99,9 +102,9 @@ export async function refreshQuotes(mints) {
 }
 export const quoteUsd = mint => stonk.quotes.get(mint) || 0
 
-// What a new coin can be paired with: every asset a recent standard StonkFun launch used, newest sizing for each.
+// What a new coin can be paired with: every asset a recent StonkFun launch used, newest sizing for each.
 export function launchPresets() {
-  const order = ['SOL', 'STONK', 'SPYx', 'NVDAx', 'QQQx', 'TSLAx']
+  const order = ['SOL', 'STONK', 'SPYx', 'NVDAx', 'TSLAx', 'AMZNx', 'METAx', 'QQQx', 'GLDx']
   return [...stonk.presets.values()].map(p => ({ ...p, usd: quoteUsd(p.quote), raise: Number(p.totalFundRaisingB) / 10 ** p.decimals }))
     .sort((a, b) => (order.indexOf(a.symbol) + 99) % 99 - (order.indexOf(b.symbol) + 99) % 99 || a.symbol.localeCompare(b.symbol))
 }

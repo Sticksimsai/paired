@@ -1,4 +1,4 @@
-// Storage for token metadata and the registry of coins launched through Stonkr.
+// Storage for token metadata and the registry of coins launched through Paired.
 // Uses Postgres when DATABASE_URL is set (Render), otherwise a JSON file for local dev.
 import fs from 'node:fs'
 import path from 'node:path'

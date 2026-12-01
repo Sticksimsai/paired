@@ -2,7 +2,7 @@
 import { PublicKey } from '@solana/web3.js'
 import { Raydium } from '@raydium-io/raydium-sdk-v2'
 import { connection } from './chain.js'
-import { PLATFORMS, launchPresets } from './stonk.js'
+import { LAUNCH, launchPresets } from './stonk.js'
 import { buildPoolSwap, buildLaunch, SOL } from '../shared/build.js'
 
 const SWAP_HOST = 'https://transaction-v1.raydium.io'
@@ -65,7 +65,7 @@ export async function selftest(what, q = {}, coins = []) {
     const preset = presets.find(p => p.symbol === (q.quote || 'SOL'))
     if (!preset) throw new Error('no curve preset for that pair yet; have: ' + presets.map(p => p.symbol).join(', '))
     const r = await sdkFor(rich)
-    const b = await buildLaunch(r, connection, { platformId: PLATFORMS.standard, preset, name: 'Self Test', symbol: 'TEST', uri: 'https://example.com/selftest.json', buySol: Number(q.buy || 0) })
+    const b = await buildLaunch(r, connection, { platformId: LAUNCH.platformId, fee: LAUNCH, preset, name: 'Self Test', symbol: 'TEST', uri: 'https://example.com/selftest.json', buySol: Number(q.buy || 0) })
     return { ...res, payer: rich, pair: preset.symbol, mint: b.mint, ...(await sim(b.transactions)) }
   }
   throw new Error('unknown test')

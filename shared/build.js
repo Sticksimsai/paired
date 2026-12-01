@@ -37,10 +37,11 @@ export async function buildPoolSwap(api, { owner, inputMint, outputMint, amountR
   return { transactions: t.data.map(d => VersionedTransaction.deserialize(Buffer.from(d.transaction, 'base64'))), quote: q.data }
 }
 
-// A standard StonkFun launch: a fixed-supply Token-2022 coin on a LaunchLab curve under StonkFun's platform,
+// A StonkFun launch: a fixed-supply Token-2022 coin on a LaunchLab curve under StonkFun's platform,
 // paired with `preset.quote`. The curve size is copied from the newest StonkFun launch on the same pair,
-// because StonkFun only accepts its own curve sizes. A first buy is only possible when the pair is SOL.
-export async function buildLaunch(r, conn, { platformId, preset, name, symbol, uri, buySol, pair = Keypair.generate() }) {
+// because StonkFun only accepts its own curve sizes. `fee` is the holder-reward transfer fee
+// ({ feeBps, maxFee }); leave it out for a coin with no transfer fee. A first buy is only possible when the pair is SOL.
+export async function buildLaunch(r, conn, { platformId, preset, fee, name, symbol, uri, buySol, pair = Keypair.generate() }) {
   const programId = LAUNCHPAD_PROGRAM
   const pid = new PublicKey(platformId), configId = new PublicKey(preset.configId)
   const cfgAcc = await conn.getAccountInfo(configId)
@@ -54,7 +55,7 @@ export async function buildLaunch(r, conn, { platformId, preset, name, symbol, u
     txVersion: TxVersion.V0, slippage: new BN(500), buyAmount: new BN(Math.round(buy * 1e9)),
     supply: new BN(preset.supply), totalSellA: new BN(preset.totalSellA), totalFundRaisingB: new BN(preset.totalFundRaisingB),
     totalLockedAmount: new BN(0), cliffPeriod: new BN(0), unlockPeriod: new BN(0),
-    token2022: true, transferFeeExtensionParams: { transferFeeBasePoints: 0, maxinumFee: new BN(0) },
+    token2022: true, transferFeeExtensionParams: { transferFeeBasePoints: Number(fee?.feeBps || 0), maxinumFee: new BN(fee?.feeBps ? fee.maxFee : 0) },
     createOnly: !(buy > 0), extraSigners: [pair], computeBudgetConfig: { units: 600000, microLamports: 150000 },
   })
   return { transactions, signers: [pair], mint: pair.publicKey.toBase58(), poolId: extInfo.address.poolId.toBase58() }

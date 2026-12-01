@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stonkr</title>
+<title>Paired · Swipe StonkFun coins</title><meta property="og:image" content="https://getpaired.xyz/pfp.png"><meta property="og:url" content="https://getpaired.xyz/"><link rel="canonical" href="https://getpaired.xyz/">
 <meta name="description" content="Swipe to trade StonkFun coins, the Solana memecoins paired with stocks. One card at a time.">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/pfp.png">
-<meta property="og:site_name" content="Stonkr">
+<meta property="og:site_name" content="Paired">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#061013">
 <style>
@@ -385,7 +385,7 @@ nav button[aria-current=page]{background:none}
 <body>
 <div class="shell">
 <header>
-  <button class="logo" data-go="trade" aria-label="Stonkr home"><img src="/logo.svg" alt="" width="34" height="34">Stonkr</button>
+  <button class="logo" data-go="trade" aria-label="Paired home"><img src="/logo.svg" alt="" width="34" height="34">Paired</button>
   <nav id="nav" aria-label="Main"></nav>
   <div class="hstat hide-m"><span>Open</span><b class="num" id="hOpen">0</b></div>
   <div class="hbal"><b class="num" id="hBal">10.00</b><span>SOL</span></div>
@@ -468,13 +468,13 @@ nav button[aria-current=page]{background:none}
     <div class="shd"><div><h3>Same coins,<br>different habits</h3><p>Why one card beats a feed.</p></div></div>
     <div class="vsx">
       <div class="vp noisy"><div class="vph"><b>Pulse feed</b><span>Hundreds of coins a minute</span></div><div class="vfeed" aria-hidden="true"><div class="vroll" id="vroll"></div></div><ul><li>An endless list to keep up with</li><li>Exits decided under pressure</li><li>As many trades as you can click</li></ul></div>
-      <div class="vp calm"><div class="vph"><b>Stonkr</b><span>One coin at a time</span></div><div class="vcalm" aria-hidden="true"><div class="vcard"><div class="vch"><span class="ico" style="background:hsl(28 40% 92%);color:hsl(28 45% 30%)">GR</span><div><b>Gravel Cat</b><small>41m old</small></div><span class="vcount">3 of 30</span></div><svg class="vcl" viewBox="0 0 240 90"><path d="M4 74C40 70 60 76 90 56S150 42 180 30s40-10 56-18" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round"/></svg><div class="vcx"><span>TP +60%</span><span>SL −25%</span></div></div></div><ul><li>A daily deck that ends</li><li>Exits set before you buy</li><li>Three open trades, by default</li></ul></div>
+      <div class="vp calm"><div class="vph"><b>Paired</b><span>One coin at a time</span></div><div class="vcalm" aria-hidden="true"><div class="vcard"><div class="vch"><span class="ico" style="background:hsl(28 40% 92%);color:hsl(28 45% 30%)">GR</span><div><b>Gravel Cat</b><small>41m old</small></div><span class="vcount">3 of 30</span></div><svg class="vcl" viewBox="0 0 240 90"><path d="M4 74C40 70 60 76 90 56S150 42 180 30s40-10 56-18" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round"/></svg><div class="vcx"><span>TP +60%</span><span>SL −25%</span></div></div></div><ul><li>A daily deck that ends</li><li>Exits set before you buy</li><li>Three open trades, by default</li></ul></div>
     </div>
   </div>
   <footer class="ft">
-    <div class="ftin"><img class="ftlogo" src="/logo.svg" alt="" width="72" height="72"><p>Stonkr is an independent app for coins launched on StonkFun (Raydium LaunchLab). It is not run or endorsed by StonkFun. Memecoins are extremely risky and most go to zero. Only trade what you can afford to lose. Nothing here is financial advice.</p>
+    <div class="ftin"><img class="ftlogo" src="/logo.svg" alt="" width="72" height="72"><p>Paired is an independent app for coins launched on StonkFun (Raydium LaunchLab). It is not run or endorsed by StonkFun. Memecoins are extremely risky and most go to zero. Only trade what you can afford to lose. Nothing here is financial advice.</p>
       <div class="ftl"><button data-go="docs">Docs</button><button data-go="launch">Launch</button><button data-go="profile">Profile</button><button class="cta" id="ctaStart2">Start swiping</button></div></div>
-    <span class="wm" aria-hidden="true">Stonkr</span>
+    <span class="wm" aria-hidden="true">Paired</span>
   </footer>
   </section>
   <section class="view" id="v-positions"><div class="page">
@@ -484,7 +484,7 @@ nav button[aria-current=page]{background:none}
   </div></section>
   <section class="view" id="v-launch"><div class="lw">
     <div>
-      <h1 class="lh">Launch a coin</h1><p class="mute" style="margin:0 0 8px;max-width:34em">Your coin launches on StonkFun, on a Raydium LaunchLab curve, and shows up there and here. Pick what it trades against.</p>
+      <h1 class="lh">Launch a coin</h1><p class="mute" style="margin:0 0 8px;max-width:34em">Your coin launches on StonkFun as a reward coin: holders earn 1% of every transfer. Pick what it trades against.</p>
       <form id="lform">
         <fieldset class="fs"><h4>Coin</h4>
           <div class="lcoin">
@@ -496,14 +496,14 @@ nav button[aria-current=page]{background:none}
           </div>
           <label><span class="lrow">Description<i class="cnt" id="cDesc"></i></span><textarea id="lDesc" maxlength="160">For people who trade three times a day, not three hundred.</textarea></label></fieldset>
         <fieldset class="fs"><h4>Links <em>optional</em></h4>
-          <div class="two"><label>X link<input type="text" id="lX" inputmode="url" autocomplete="off" placeholder="https://x.com/…"><small class="hint" id="lXh">A profile, post or community on X.</small></label><label>Website<div class="locked" title="Set automatically"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg><span>this site /coin/your-coin</span></div><small class="hint">Always the coin's page on Stonkr.</small></label></div></fieldset>
+          <div class="two"><label>X link<input type="text" id="lX" inputmode="url" autocomplete="off" placeholder="https://x.com/…"><small class="hint" id="lXh">A profile, post or community on X.</small></label><label>Website<div class="locked" title="Set automatically"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg><span>getpaired.xyz/coin/your-coin</span></div><small class="hint">Always the coin's page on Paired.</small></label></div></fieldset>
         <fieldset class="fs"><h4>Pair with <em>what your coin is priced in</em></h4>
           <div class="qchips" id="qchips"></div><p class="binfo" id="qInfo"></p></fieldset>
         <fieldset class="fs" id="fsBuy"><h4>Your first buy <em>optional, SOL pairs</em></h4>
           <div class="brow"><div class="bchips" id="bchips"><button type="button" data-buy="0">None</button><button type="button" data-buy="0.1">0.1</button><button type="button" data-buy="0.5">0.5</button><button type="button" data-buy="1">1</button><button type="button" data-buy="2">2</button></div>
             <span class="pre suf"><input type="number" id="lBuy" min="0" max="20" step="0.05" value="0.5" aria-label="First buy in SOL"><em>SOL</em></span></div>
           <p class="binfo" id="buyInfo"></p></fieldset>
-        <fieldset class="fs"><h4>Bonding curve <em>StonkFun's standard curve</em></h4>
+        <fieldset class="fs"><h4>Bonding curve <em>StonkFun's curve, 1% holder rewards</em></h4>
           <div class="cstats"><div><small>Starts at</small><b id="cStart">$2K</b></div><div><small>Graduates at</small><b id="cGrad">$30K</b></div><div><small id="cQ">SOL to fill</small><b id="cRaise">85</b></div><div><small>Supply</small><b>1B</b></div></div>
           <div class="fig cfig"><svg id="curveSvg" aria-label="Bonding curve from $4K to $40K market cap"></svg></div>
           <div class="figl"><span>Market cap rises as buyers come in</span><span id="curveTxt"></span></div></fieldset>
@@ -523,47 +523,47 @@ nav button[aria-current=page]{background:none}
       <button data-doc="d-start">Getting started</button><button data-doc="d-swipe">Swiping</button><button data-doc="d-limits">Limits</button><button data-doc="d-exits">Take-profit and stop-loss</button><button data-doc="d-fees">Fees</button><button data-doc="d-launch">Launching a coin</button><button data-doc="d-grad">Graduation</button><button data-doc="d-wallet">Wallets and safety</button><button data-doc="d-faq">FAQ</button><button data-doc="d-risk">Risks</button>
     </aside>
     <article class="doc">
-      <h1>Docs</h1><p class="lead">Stonkr is a swipe-to-trade app and launcher for StonkFun coins: Solana memecoins that trade against tokenized stocks, STONK or SOL on Raydium LaunchLab. You see one coin at a time, every buy has its exits set, and daily limits keep you from hopping between coins.</p>
+      <h1>Docs</h1><p class="lead">Paired is a swipe-to-trade app and launcher for StonkFun coins: Solana memecoins that trade against tokenized stocks, STONK or SOL on Raydium LaunchLab. You see one coin at a time, every buy has its exits set, and daily limits keep you from hopping between coins.</p>
       <section id="d-start"><h2>Getting started</h2>
-        <ol><li><b>Connect a wallet.</b> Press Connect wallet and pick Phantom, Solflare, Backpack or another Solana wallet. On a phone, open Stonkr inside your wallet app's browser.</li><li><b>Set your limits.</b> After you connect, Stonkr asks you to choose a pace. You can fine-tune it in your Profile.</li><li><b>Swipe.</b> Open Trade and work through the deck.</li></ol></section>
+        <ol><li><b>Connect a wallet.</b> Press Connect wallet and pick Phantom, Solflare, Backpack or another Solana wallet. On a phone, open Paired inside your wallet app's browser.</li><li><b>Set your limits.</b> After you connect, Paired asks you to choose a pace. You can fine-tune it in your Profile.</li><li><b>Swipe.</b> Open Trade and work through the deck.</li></ol></section>
       <section id="d-swipe"><h2>Swiping</h2>
         <div class="dgrid"><div><b>Right, or the bolt</b><p>Buys at your preset size. Your wallet asks you to approve.</p></div><div><b>Left, or the cross</b><p>Passes. The coin leaves your deck.</p></div><div><b>Up, or the star</b><p>Saves the coin to your watchlist in Positions.</p></div><div><b>Undo</b><p>Brings back your last pass. Buys cannot be undone.</p></div></div>
         <p>Tap the right or left side of a card to flip between its pages: the chart with other traders' buys and sells, the top holders, and the coin's details. On a keyboard use the arrow keys, Space to flip the card and Z to undo.</p>
         <p>The bubbles under the deck show every coin sized by market cap. Tap one to put it on top of your deck.</p></section>
       <section id="d-limits"><h2>Limits</h2>
-        <p>Limits are what make Stonkr different from an endless feed. They live in your Profile and apply once you are signed in with your wallet.</p>
+        <p>Limits are what make Paired different from an endless feed. They live in your Profile and apply once you are signed in with your wallet.</p>
         <div class="scroll"><table><thead><tr><th>Limit</th><th>What it does</th><th>Default</th></tr></thead><tbody>
         <tr><td>Daily cards</td><td>The deck ends after this many cards</td><td class="num">30</td></tr><tr><td>Max open</td><td>No new buys while this many trades are open</td><td class="num">3</td></tr><tr><td>Hold lock</td><td>Manual selling unlocks after this long</td><td class="num">120 s</td></tr><tr><td>Pause</td><td>A check-in card appears after this many cards</td><td class="num">8</td></tr><tr><td>Buy size</td><td>SOL spent per right swipe</td><td class="num">0.25</td></tr></tbody></table></div></section>
       <section id="d-exits"><h2>Take-profit and stop-loss</h2>
-        <p>Every buy records a take-profit and a stop-loss from your Profile settings (defaults: +60% and −25%). While Stonkr is open it watches your positions, and when a level is reached it asks your wallet to approve the sell.</p>
+        <p>Every buy records a take-profit and a stop-loss from your Profile settings (defaults: +60% and −25%). While Paired is open it watches your positions, and when a level is reached it asks your wallet to approve the sell.</p>
         <p><b>Prefer to hold?</b> Both are optional. Switch take-profit or stop-loss off in Profile, under Limits, and new buys are simply held until you sell. On the Positions page, Hold turns auto-sell off for one position.</p>
-        <p class="callout">Stonkr never holds your keys, so it cannot sell for you while the app is closed, and each sell needs your approval. Treat the levels as prompts, not guaranteed orders. Fast moves can fill well past your level.</p></section>
+        <p class="callout">Paired never holds your keys, so it cannot sell for you while the app is closed, and each sell needs your approval. Treat the levels as prompts, not guaranteed orders. Fast moves can fill well past your level.</p></section>
       <section id="d-fees"><h2>Fees</h2>
         <div class="scroll"><table><thead><tr><th>Fee</th><th>Rate</th><th>Goes to</th></tr></thead><tbody>
         <tr><td>StonkFun</td><td>1%</td><td>StonkFun, on every buy and sell on the bonding curve</td></tr>
         <tr><td>Raydium</td><td>about 0.25%</td><td>Raydium, on the curve and in the pool after graduation</td></tr>
         <tr><td>Route</td><td>about 0.25% a hop</td><td>The pool that turns your SOL into the coin's pair, when the pair is not SOL</td></tr>
-        <tr><td>Reward coins</td><td>1% or 3%</td><td>Some StonkFun coins carry a transfer fee that pays holders. The card says so.</td></tr>
-        <tr><td>Stonkr</td><td>0%</td><td>Stonkr adds no fee</td></tr>
+        <tr><td>Holder rewards</td><td>1% or 3%</td><td>Reward coins take this on every transfer and StonkFun pays it out to holders. Coins launched here use 1%. The card shows the rate.</td></tr>
+        <tr><td>Paired</td><td>0%</td><td>Paired adds no fee</td></tr>
         <tr><td>Network</td><td>small</td><td>Solana transaction and priority fees</td></tr></tbody></table></div>
         <p>You always pay and receive SOL. Raydium routes the trade through the coin's pair for you.</p></section>
       <section id="d-launch"><h2>Launching a coin</h2>
         <ol><li>Open Launch and enter a name, ticker, description and image. The X link is optional.</li>
-        <li>Pick the pair: SOL, STONK or one of the stock tokens StonkFun launches use.</li>
+        <li>Pick the pair: SOL, STONK or any of the stock and other tokens recent StonkFun launches used.</li>
         <li>With a SOL pair you can add a first buy. It is bought in the same transaction as the launch, so nobody gets in ahead of you.</li>
         <li>Press Launch and approve once in your wallet. Your coin appears at the top of the deck with a "Your launch" tag, and on StonkFun.</li></ol>
-        <p>Every coin has a fixed supply of 1 billion tokens and starts on a Raydium LaunchLab bonding curve under StonkFun's platform. Stonkr launches standard coins only, with no holder-reward fee.</p></section>
+        <p>Every coin has a fixed supply of 1 billion tokens and starts on a Raydium LaunchLab bonding curve under StonkFun's platform. Every coin launched here is a StonkFun reward coin with a 1% transfer fee that goes to holders. StonkFun runs the payouts, not Paired.</p></section>
       <section id="d-grad"><h2>Graduation</h2>
-        <p>StonkFun's standard curve sells 79.3% of the supply. It starts near $2K market cap and graduates near $30K, which takes 85 SOL on a SOL pair or the same value in the pair asset. At that point the liquidity moves to a Raydium pool automatically and the coin keeps trading there. Stonkr shows it under Migrated and you can still buy and sell it from the deck.</p></section>
+        <p>StonkFun's standard curve sells 79.3% of the supply. It starts near $2K market cap and graduates near $30K, which takes 85 SOL on a SOL pair or the same value in the pair asset. At that point the liquidity moves to a Raydium pool automatically and the coin keeps trading there. Paired shows it under Migrated and you can still buy and sell it from the deck.</p></section>
       <section id="d-wallet"><h2>Wallets and safety</h2>
-        <ul><li>Stonkr is non-custodial. Every launch, buy and sell is a transaction you approve in your own wallet.</li><li>Stonkr will never ask for your seed phrase or private key.</li><li>Check the amounts in your wallet's approval screen before you confirm.</li><li>Positions, watchlist and limits are stored in this browser for the connected wallet. Your tokens are always in your wallet, whatever the app shows.</li></ul></section>
+        <ul><li>Paired is non-custodial. Every launch, buy and sell is a transaction you approve in your own wallet.</li><li>Paired will never ask for your seed phrase or private key.</li><li>Check the amounts in your wallet's approval screen before you confirm.</li><li>Positions, watchlist and limits are stored in this browser for the connected wallet. Your tokens are always in your wallet, whatever the app shows.</li></ul></section>
       <section id="d-faq"><h2>FAQ</h2>
         <details><summary>Why did a buy fail?</summary><p>Usually the price moved more than the allowed slippage, or the wallet had too little SOL for the buy plus network fees. The card goes back on your deck so you can try again.</p></details>
         <details><summary>My position shows but the tokens are gone</summary><p>Positions are tracked in this browser. If you sold elsewhere, the next sell attempt removes the position.</p></details>
-        <details><summary>Can I sell a graduated coin on Stonkr?</summary><p>Yes. After graduation the coin trades in its Raydium pool and Stonkr routes your sell there.</p></details>
+        <details><summary>Can I sell a graduated coin on Paired?</summary><p>Yes. After graduation the coin trades in its Raydium pool and Paired routes your sell there.</p></details>
         <details><summary>Can I change my limits mid-session?</summary><p>Yes, in Profile. The point is to set them while calm and leave them alone.</p></details></section>
       <section id="d-risk"><h2>Risks</h2>
-        <p class="callout">Memecoins are extremely risky. Most go to zero. Anyone can launch a coin on StonkFun and nothing here is vetted or endorsed. Coins paired with a stock token also move when that stock moves, and a stock token is not the stock itself. Only trade what you can afford to lose. Nothing on Stonkr is financial advice.</p></section>
+        <p class="callout">Memecoins are extremely risky. Most go to zero. Anyone can launch a coin on StonkFun and nothing here is vetted or endorsed. Coins paired with a stock token also move when that stock moves, and a stock token is not the stock itself. Only trade what you can afford to lose. Nothing on Paired is financial advice.</p></section>
     </article>
   </div></section>
   <section class="view" id="v-profile"><div class="prof" id="profBody"></div></section>

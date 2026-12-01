@@ -23,7 +23,7 @@ export async function connect(w, silent = false) {
   const { accounts } = await w.features['standard:connect'].connect(silent ? { silent: true } : undefined)
   if (!accounts?.length) throw new Error('No account in wallet')
   wallet = w; account = accounts[0]; ray = null
-  try { localStorage.setItem('stonkr.wallet', w.name) } catch {}
+  try { localStorage.setItem('paired.wallet', w.name) } catch {}
   w.features['standard:events']?.on('change', ({ accounts: a }) => {
     if (!a) return
     account = a[0] || null; ray = null
@@ -36,7 +36,7 @@ export async function connect(w, silent = false) {
 
 export async function autoConnect() {
   let name = null
-  try { name = localStorage.getItem('stonkr.wallet') } catch {}
+  try { name = localStorage.getItem('paired.wallet') } catch {}
   if (!name) return null
   const w = listWallets().find(x => x.name === name)
   if (!w) return null
@@ -46,7 +46,7 @@ export async function autoConnect() {
 export async function disconnect() {
   try { await wallet?.features['standard:disconnect']?.disconnect() } catch {}
   wallet = null; account = null; ray = null
-  try { localStorage.removeItem('stonkr.wallet') } catch {}
+  try { localStorage.removeItem('paired.wallet') } catch {}
   emit()
 }
 

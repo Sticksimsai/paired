@@ -1,8 +1,8 @@
 {
-  "name": "stonkr",
+  "name": "paired",
   "version": "1.0.0",
   "private": true,
-  "description": "Stonkr: swipe-to-trade app and launcher for StonkFun coins on Raydium LaunchLab",
+  "description": "Paired: swipe-to-trade app and launcher for StonkFun coins on Raydium LaunchLab",
   "type": "module",
   "engines": {
     "node": ">=20"
